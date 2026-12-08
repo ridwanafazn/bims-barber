@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { eq } from 'drizzle-orm';
-import { CalendarIcon } from '@/components/icons';
+import { DateNav } from '@/components/date-nav';
 import { ReportView } from '@/components/report-view';
 import { getDb } from '@/db/client';
 import { cashCloses } from '@/db/schema';
@@ -44,25 +43,6 @@ export default async function CashierReportsPage({
         </p>
       ) : null}
 
-      <div className="report-date-bar">
-        <form action="/cashier/reports" method="get" className="search-form">
-          <label>
-            Tanggal
-            <input type="date" name="date" defaultValue={date} />
-          </label>
-          <button className="btn btn-primary btn-sm" type="submit">
-            Lihat
-          </button>
-          <Link className="btn btn-ghost btn-sm" href="/cashier">
-            Hari ini
-          </Link>
-        </form>
-        <span className="app-chip">
-          <CalendarIcon size={15} />
-          {report.range.label}
-        </span>
-      </div>
-
       <ReportView
         report={report}
         date={date}
@@ -77,6 +57,13 @@ export default async function CashierReportsPage({
             : null
         }
         returnTo="/cashier/reports"
+        nav={
+          <DateNav
+            basePath="/cashier/reports"
+            date={date}
+            today={toDateKey(new Date())}
+          />
+        }
       />
     </>
   );

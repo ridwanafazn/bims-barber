@@ -31,7 +31,8 @@ export default async function OwnerCatalogPage({
     <>
       <div className="app-page-head">
         <div>
-          <h1>Layanan & barber.</h1>
+          <p className="app-kicker">Owner</p>
+          <h1>Layanan &amp; barber</h1>
           <p>
             Perubahan harga langsung terlihat di booking. Durasi memengaruhi
             slot.

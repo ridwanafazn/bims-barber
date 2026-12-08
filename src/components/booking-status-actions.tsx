@@ -5,7 +5,7 @@ import { updateBookingStatusAction } from '@/app/cashier/actions';
 import type { BookingStatus } from '@/lib/booking-status';
 
 const LABEL: Record<string, string> = {
-  pending: 'Pending',
+  pending: 'Menunggu',
   confirmed: 'Terkonfirmasi',
   completed: 'Selesai',
   cancelled: 'Batal',

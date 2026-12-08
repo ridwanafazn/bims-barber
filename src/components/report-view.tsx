@@ -17,22 +17,31 @@ export function ReportView({
   date,
   cashClose,
   returnTo,
+  nav,
 }: {
   report: ReportData;
   date: string;
   cashClose: CashCloseView;
   returnTo: string;
+  /** Navigasi tanggal, ditaruh tepat di bawah judul. */
+  nav?: React.ReactNode;
 }) {
   const expectedCash = report.revenue.cash;
   const countedCash = cashClose?.countedCash ?? null;
-  const variance =
-    countedCash === null ? null : countedCash - expectedCash;
+  const variance = countedCash === null ? null : countedCash - expectedCash;
 
   return (
     <>
       <div className="app-page-head report-head">
         <div>
-          <h1>Rekap {report.range.period === 'day' ? 'harian' : report.range.period === 'week' ? 'mingguan' : 'bulanan'}.</h1>
+          <p className="app-kicker">Rekap</p>
+          <h1>
+            {report.range.period === 'day'
+              ? 'Harian'
+              : report.range.period === 'week'
+                ? 'Mingguan'
+                : 'Bulanan'}
+          </h1>
           <p>{report.range.label}</p>
         </div>
         <div className="app-head-actions">
@@ -43,11 +52,10 @@ export function ReportView({
           >
             Export CSV
           </a>
-          <Link className="btn btn-ghost btn-sm" href={returnTo}>
-            Kembali
-          </Link>
         </div>
       </div>
+
+      {nav}
 
       <section className="report-grid" aria-label="Ringkasan rekap">
         <article className="report-metric">
@@ -62,8 +70,8 @@ export function ReportView({
           <span>Booking</span>
           <strong>{report.bookings.total}</strong>
           <small>
-            {report.bookings.completed} selesai · {report.bookings.noShow}{' '}
-            tidak hadir
+            {report.bookings.completed} selesai · {report.bookings.noShow} tidak
+            hadir
           </small>
         </article>
         <article className="report-metric">
@@ -82,7 +90,9 @@ export function ReportView({
         <div className="app-panel-head">
           <div>
             <div>
-              <h2>{report.range.period === 'day' ? 'Tutup kas' : 'Kas periode'}</h2>
+              <h2>
+                {report.range.period === 'day' ? 'Tutup kas' : 'Kas periode'}
+              </h2>
               <p>
                 {report.range.period === 'day'
                   ? `Kas seharusnya ${rupiah(
@@ -112,9 +122,7 @@ export function ReportView({
           </div>
           <div>
             <span>Dihitung</span>
-            <strong>
-              {countedCash === null ? '—' : rupiah(countedCash)}
-            </strong>
+            <strong>{countedCash === null ? '—' : rupiah(countedCash)}</strong>
           </div>
           <div className={variance === 0 ? 'is-ok' : 'is-warn'}>
             <span>Selisih</span>

@@ -3,7 +3,8 @@ import { eq } from 'drizzle-orm';
 import { ReportView } from '@/components/report-view';
 import { getDb } from '@/db/client';
 import { cashCloses } from '@/db/schema';
-import { isValidDateKey, toDateKey } from '@/lib/time';
+import { DateNav } from '@/components/date-nav';
+import { addDaysToDateKey, isValidDateKey, toDateKey } from '@/lib/time';
 import { requireStaff } from '@/server/auth/session';
 import {
   getReport,
@@ -40,6 +41,7 @@ export default async function OwnerReportsPage({
       ? params.date
       : toDateKey(new Date());
 
+  const monthStart = date.slice(0, 8) + '01';
   const range = resolveReportRange(period, date);
   const report = await getReport(range);
   const db = getDb();
@@ -62,33 +64,6 @@ export default async function OwnerReportsPage({
         </p>
       ) : null}
 
-      <div className="report-date-bar">
-        <nav className="report-tabs" aria-label="Periode rekap">
-          {PERIODS.map((item) => (
-            <Link
-              key={item.id}
-              className={`report-tab ${period === item.id ? 'is-active' : ''}`}
-              href={`/owner/reports?period=${item.id}&date=${date}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <form action="/owner/reports" method="get" className="search-form">
-          <input type="hidden" name="period" value={period} />
-          <label>
-            Tanggal
-            <input type="date" name="date" defaultValue={date} />
-          </label>
-          <button className="btn btn-primary btn-sm" type="submit">
-            Lihat
-          </button>
-          <Link className="btn btn-ghost btn-sm" href="/owner">
-            Owner
-          </Link>
-        </form>
-      </div>
-
       <ReportView
         report={report}
         date={date}
@@ -103,6 +78,41 @@ export default async function OwnerReportsPage({
             : null
         }
         returnTo={`/owner/reports?period=${period}`}
+        nav={
+          <>
+            <div className="report-date-bar">
+              <nav className="report-tabs" aria-label="Periode rekap">
+                {PERIODS.map((item) => (
+                  <Link
+                    key={item.id}
+                    className={`report-tab ${period === item.id ? 'is-active' : ''}`}
+                    href={`/owner/reports?period=${item.id}&date=${date}`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+            <DateNav
+              basePath="/owner/reports"
+              date={date}
+              today={toDateKey(new Date())}
+              params={{ period }}
+              step={period === 'week' ? 7 : 1}
+              stepLabel={period === 'month' ? 'bulan' : 'hari'}
+              prev={
+                period === 'month'
+                  ? addDaysToDateKey(monthStart, -1)
+                  : undefined
+              }
+              next={
+                period === 'month'
+                  ? addDaysToDateKey(monthStart, 32).slice(0, 8) + '01'
+                  : undefined
+              }
+            />
+          </>
+        }
       />
     </>
   );

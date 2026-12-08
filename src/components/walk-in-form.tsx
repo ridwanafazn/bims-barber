@@ -250,8 +250,8 @@ export function WalkInForm() {
             <UserIcon size={18} />
           </span>
           <div>
-            <h2>Tambah walk-in</h2>
-            <p>Untuk pelanggan yang datang langsung.</p>
+            <h2>Detail kunjungan</h2>
+            <p>Pilih layanan, barber, dan jam, lalu isi data pelanggan.</p>
           </div>
         </div>
       </div>

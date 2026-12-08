@@ -57,7 +57,8 @@ export default async function SecurityPage({
     <>
       <div className="app-page-head">
         <div>
-          <h1>Akun & password.</h1>
+          <p className="app-kicker">Akun</p>
+          <h1>Akun &amp; password</h1>
           <p>
             {name} · {identity} · {roleText}
           </p>

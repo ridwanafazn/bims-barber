@@ -11,11 +11,12 @@ export default async function CashierNewPage() {
     <>
       <div className="app-page-head">
         <div>
-          <h1>Walk-in.</h1>
-          <p>Pelanggan datang langsung. Jam yang sudah terisi tidak bisa dipilih.</p>
+          <p className="app-kicker">Kasir</p>
+          <h1>Tambah walk-in</h1>
+          <p>Jam yang sudah terisi tidak bisa dipilih.</p>
         </div>
-        <Link className="btn btn-ghost btn-sm" href="/cashier">
-          Kembali
+        <Link className="btn btn-ghost" href="/cashier">
+          ← Kembali ke antrean
         </Link>
       </div>
       <WalkInForm />

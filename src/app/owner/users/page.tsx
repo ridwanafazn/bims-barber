@@ -59,7 +59,8 @@ export default async function OwnerUsersPage({
     <>
       <div className="app-page-head">
         <div>
-          <h1>Akun staf.</h1>
+          <p className="app-kicker">Owner</p>
+          <h1>Akun staf</h1>
           <p>Owner membuat akun kasir dan barber. Tidak ada password bersama.</p>
         </div>
         <Link className="btn btn-ghost btn-sm" href="/owner">

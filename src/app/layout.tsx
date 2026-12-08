@@ -4,6 +4,7 @@ import '@fontsource-variable/archivo';
 import './globals.css';
 import './fase3.css';
 import './fase4.css';
+import './panel.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(

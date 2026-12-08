@@ -1,0 +1,628 @@
+/* ------------------------------------------------------------------ */
+/* Panel staf — pola dari dashboard barbershop (KPI, antrean, tanggal) */
+/* ------------------------------------------------------------------ */
+
+.app-page-head h1 {
+  letter-spacing: -0.02em;
+}
+
+.app-page-head .app-kicker {
+  margin-bottom: 6px;
+}
+
+.app-page-head p:not(.app-kicker) {
+  font-size: 0.95rem;
+}
+
+/* ---------- Navigasi tanggal ---------- */
+
+.datebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+
+.datebar-group {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.datebar-step {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-height: 46px;
+  color: var(--forest);
+  transition: background 0.16s var(--ease);
+}
+
+.datebar-step:hover {
+  background: var(--green-soft);
+}
+
+.datebar-pick {
+  display: flex;
+  align-items: stretch;
+  border-inline: 1px solid var(--line);
+}
+
+.datebar-pick label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 14px;
+  color: var(--forest);
+}
+
+.datebar-pick input[type='date'] {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.datebar-go {
+  padding: 0 16px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--forest);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s var(--ease);
+}
+
+.datebar-go:hover {
+  background: var(--green-soft);
+}
+
+.datebar-today {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--forest-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.datebar-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.datebar-step:focus-visible,
+.datebar-go:focus-visible,
+.datebar-today:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: -2px;
+}
+
+/* ---------- Kartu ringkasan (KPI) ---------- */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.kpi {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--white);
+}
+
+.kpi span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kpi strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.kpi small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.kpi.is-lead {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.kpi.is-lead span,
+.kpi.is-lead small {
+  color: rgba(242, 238, 229, 0.78);
+}
+
+.kpi.is-lead strong {
+  color: var(--lime);
+}
+
+/* ---------- Antrean ---------- */
+
+.app-panel-head {
+  flex-wrap: wrap;
+}
+
+.search-inline {
+  margin: 0;
+  flex: 1 1 260px;
+  max-width: 420px;
+  justify-content: flex-end;
+}
+
+.booking-list {
+  gap: 12px;
+}
+
+.booking-row {
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 18px 16px 20px;
+  border-radius: var(--radius-xl);
+  box-shadow: inset 4px 0 0 var(--line-strong);
+  transition: border-color 0.16s var(--ease);
+}
+
+.booking-row.is-pending {
+  box-shadow: inset 4px 0 0 #d99a2b;
+}
+
+.booking-row.is-confirmed {
+  box-shadow: inset 4px 0 0 var(--green);
+}
+
+.booking-row.is-completed {
+  box-shadow: inset 4px 0 0 var(--forest);
+  background: var(--paper);
+}
+
+.booking-row.is-cancelled,
+.booking-row.is-no_show {
+  box-shadow: inset 4px 0 0 var(--red);
+  background: var(--paper);
+}
+
+.booking-row.is-cancelled .booking-row-main,
+.booking-row.is-no_show .booking-row-main,
+.booking-row.is-cancelled .booking-row-time,
+.booking-row.is-no_show .booking-row-time {
+  opacity: 0.7;
+}
+
+.booking-row-time strong {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.booking-row-time span {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.booking-row-main {
+  gap: 3px;
+}
+
+.booking-row-main .customer-link {
+  font-size: 1rem;
+}
+
+.booking-row-main p {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.booking-row-main .booking-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.booking-row-meta a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.booking-row-meta a:hover {
+  color: var(--forest);
+  text-decoration: underline;
+}
+
+.booking-row-meta code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bone);
+}
+
+.booking-row-main .booking-row-note {
+  margin-top: 4px;
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.8rem;
+}
+
+.booking-row-side {
+  align-content: start;
+  justify-items: end;
+  gap: 8px;
+  min-width: 190px;
+}
+
+/* ---------- Tombol aksi status ---------- */
+
+.status-actions {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-pill {
+  padding: 5px 11px;
+  font-size: 0.72rem;
+}
+
+.status-pill.is-no_show {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-action {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-action.is-confirm,
+.status-action.is-done {
+  min-width: 112px;
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.status-action.is-confirm:hover:not(:disabled),
+.status-action.is-done:hover:not(:disabled) {
+  background: var(--forest-ink);
+  color: var(--lime);
+}
+
+.status-action.is-pay {
+  min-width: 112px;
+}
+
+.status-action:focus-visible,
+.payment-form input:focus-visible,
+.payment-form select:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+/* ---------- Pembayaran ---------- */
+
+.payment-badge {
+  grid-auto-flow: column;
+  justify-items: start;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+.payment-badge span {
+  font-size: 0.7rem;
+}
+
+.payment-badge strong {
+  font-size: 0.92rem;
+}
+
+.payment-badge small {
+  font-size: 0.74rem;
+}
+
+.payment-badge .status-action {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: transparent;
+}
+
+.payment-form {
+  gap: 6px;
+}
+
+.payment-form input,
+.payment-form select {
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.payment-form input {
+  width: 112px;
+}
+
+.payment-form select {
+  width: 84px;
+}
+
+/* ---------- Laporan: tombol bulat raksasa ---------- */
+
+.report-date-bar {
+  align-items: center;
+}
+
+.report-date-bar .search-form {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.report-date-bar .btn,
+.report-date-bar .btn-sm {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 960px) {
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .booking-row-side {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .search-inline {
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi {
+    padding: 13px 14px;
+  }
+
+  .booking-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .booking-row-time {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .booking-row-side {
+    justify-content: flex-start;
+  }
+
+  .datebar-group {
+    width: 100%;
+  }
+
+  .datebar-pick {
+    flex: 1 1 auto;
+  }
+
+  .datebar-pick label {
+    flex: 1 1 auto;
+  }
+
+  .datebar-pick input[type='date'] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* ---------- Owner: antrean ringkas & judul bagian ---------- */
+
+.mini-queue {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-queue li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+.mini-queue strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-queue span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.mini-queue b {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.mini-queue em {
+  font-style: normal;
+}
+
+.section-label {
+  margin: 8px 0 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quick-card {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: var(--white);
+}
+
+.quick-card strong {
+  font-size: 1rem;
+}
+
+.quick-card span {
+  font-size: 0.84rem;
+}
+
+.kpi-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  .kpi-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.agenda-day h2 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 560px) {
+  .app-page-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .app-page-head h1 {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .app-page-head .app-head-actions {
+    width: 100%;
+  }
+
+  .datebar-today {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .kpi strong {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Formulir panel: label & isian lebih terbaca ---------- */
+
+.app-form-grid label,
+.walkin-grid label {
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.app-form-grid input,
+.app-form-grid select,
+.walkin-grid input,
+.walkin-grid select {
+  min-height: 46px;
+  font-size: 0.92rem;
+}
+
+.walkin-slots legend {
+  font-size: 0.82rem;
+}
+
+.walkin-hint {
+  font-size: 0.78rem;
+}
+
+.walkin-summary {
+  font-size: 0.88rem;
+}
+
+.app-panel-head p,
+.app-empty p,
+.app-note,
+.app-inline-note {
+  font-size: 0.86rem;
+}
+
+.staff-card-main span,
+.catalog-card-head span,
+.block-row span,
+.block-row p {
+  font-size: 0.8rem;
+}

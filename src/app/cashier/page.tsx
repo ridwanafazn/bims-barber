@@ -1,24 +1,12 @@
 import Link from 'next/link';
-import {
-  and,
-  asc,
-  eq,
-  gte,
-  ilike,
-  lt,
-  or,
-} from 'drizzle-orm';
-import { ArrowUpRight, CalendarIcon, InboxIcon } from '@/components/icons';
+import { and, asc, eq, gte, ilike, lt, or } from 'drizzle-orm';
+import { InboxIcon } from '@/components/icons';
+import { DateNav } from '@/components/date-nav';
+import { rupiah } from '@/lib/pricing';
 import { BookingStatusActions } from '@/components/booking-status-actions';
 import { PaymentForm } from '@/components/payment-form';
 import { getDb } from '@/db/client';
-import {
-  barbers,
-  bookings,
-  customers,
-  payments,
-  services,
-} from '@/db/schema';
+import { barbers, bookings, customers, payments, services } from '@/db/schema';
 import {
   addDaysToDateKey,
   formatDateKeyId,
@@ -40,10 +28,9 @@ const SOURCE_LABEL: Record<string, string> = {
 
 function clock(date: Date): string {
   const parts = getZonedParts(date);
-  return `${String(parts.hour).padStart(2, '0')}:${String(parts.minute).padStart(
-    2,
-    '0',
-  )}`;
+  return `${String(parts.hour).padStart(2, '0')}:${String(
+    parts.minute,
+  ).padStart(2, '0')}`;
 }
 
 export default async function CashierPage({
@@ -57,19 +44,13 @@ export default async function CashierPage({
   const db = getDb();
 
   const realToday = toDateKey(new Date());
-  const today =
-    dateParam && isValidDateKey(dateParam) ? dateParam : realToday;
+  const today = dateParam && isValidDateKey(dateParam) ? dateParam : realToday;
   const isToday = today === realToday;
-  const prevDay = addDaysToDateKey(today, -1);
-  const nextDay = addDaysToDateKey(today, 1);
   const start = zonedDateTimeToUtc(today, 0);
   const end = zonedDateTimeToUtc(addDaysToDateKey(today, 1), 0);
   const pattern = `%${query}%`;
 
-  const filters = [
-    gte(bookings.startAt, start),
-    lt(bookings.startAt, end),
-  ];
+  const filters = [gte(bookings.startAt, start), lt(bookings.startAt, end)];
 
   if (query) {
     const search = or(
@@ -108,182 +89,186 @@ export default async function CashierPage({
     .orderBy(asc(bookings.startAt))
     .limit(100);
 
+  const active = rows.filter(
+    (row) => row.status !== 'cancelled' && row.status !== 'no_show',
+  );
   const counts = {
-    pending: rows.filter((row) => row.status === 'pending').length,
-    confirmed: rows.filter((row) => row.status === 'confirmed').length,
+    waiting: rows.filter(
+      (row) => row.status === 'pending' || row.status === 'confirmed',
+    ).length,
     completed: rows.filter((row) => row.status === 'completed').length,
     no_show: rows.filter((row) => row.status === 'no_show').length,
   };
+  const income = rows.reduce((sum, row) => sum + (row.paymentAmount ?? 0), 0);
+  const unpaid = rows.filter(
+    (row) => row.status === 'completed' && !row.paymentAmount,
+  ).length;
 
   return (
     <>
       <div className="app-page-head">
         <div>
-          <h1>{isToday ? 'Hari ini.' : `${formatDateKeyId(today)}.`}</h1>
+          <p className="app-kicker">Kasir</p>
+          <h1>{isToday ? 'Hari ini' : formatDateKeyId(today)}</h1>
           <p>
-            {rows.length} booking untuk {formatDateKeyId(today)}. Konfirmasi,
-            selesaikan, atau tandai tidak hadir.
+            {isToday
+              ? formatDateKeyId(today)
+              : 'Melihat booking tanggal lain. Kembali ke hari ini lewat tombol hijau.'}
           </p>
         </div>
         <div className="app-head-actions">
-          <Link className="btn btn-primary btn-sm" href="/cashier/new">
-            Tambah walk-in
+          <Link className="btn btn-primary" href="/cashier/new">
+            + Tambah walk-in
           </Link>
-          <a
-            className="btn btn-ghost btn-sm"
-            href={`/api/staff/export/bookings?from=${today}&to=${today}`}
-          >
-            Export {isToday ? 'hari ini' : 'tanggal ini'}
-          </a>
-          <Link className="btn btn-ghost btn-sm" href="/cashier/reports">
-            Rekap
+          <Link className="btn btn-ghost" href="/cashier/reports">
+            Rekap & tutup kas
           </Link>
         </div>
       </div>
 
-      <nav className="date-nav" aria-label="Pilih tanggal">
-        <Link
-          className="btn btn-ghost btn-sm"
-          href={`/cashier?date=${prevDay}`}
-        >
-          ← Sebelumnya
-        </Link>
-        <form action="/cashier" method="get" className="date-nav-form">
-          <input
-            type="date"
-            name="date"
-            defaultValue={today}
-            aria-label="Tanggal"
-          />
-          <button className="btn btn-primary btn-sm" type="submit">
-            Lihat
-          </button>
-        </form>
-        <Link
-          className="btn btn-ghost btn-sm"
-          href={`/cashier?date=${nextDay}`}
-        >
-          Berikutnya →
-        </Link>
-        {!isToday ? (
-          <Link className="btn btn-ghost btn-sm" href="/cashier">
-            Hari ini
-          </Link>
-        ) : null}
-      </nav>
+      <DateNav
+        basePath="/cashier"
+        date={today}
+        today={realToday}
+        params={{ q: query || undefined }}
+      />
 
-      <div className="cashier-stats" aria-label="Ringkasan hari ini">
-        <span>
-          <strong>{counts.pending}</strong> pending
-        </span>
-        <span>
-          <strong>{counts.confirmed}</strong> terkonfirmasi
-        </span>
-        <span>
-          <strong>{counts.completed}</strong> selesai
-        </span>
-        <span>
-          <strong>{counts.no_show}</strong> tidak hadir
-        </span>
+      <div className="kpi-row" aria-label="Ringkasan">
+        <div className="kpi is-lead">
+          <span>Menunggu dilayani</span>
+          <strong>{counts.waiting}</strong>
+          <small>dari {active.length} booking aktif</small>
+        </div>
+        <div className="kpi">
+          <span>Selesai</span>
+          <strong>{counts.completed}</strong>
+          <small>
+            {unpaid > 0 ? `${unpaid} belum dibayar` : 'semua sudah dibayar'}
+          </small>
+        </div>
+        <div className="kpi">
+          <span>Tidak hadir</span>
+          <strong>{counts.no_show}</strong>
+          <small>pelanggan tidak datang</small>
+        </div>
+        <div className="kpi">
+          <span>Pemasukan</span>
+          <strong>{rupiah(income)}</strong>
+          <small>tercatat tanggal ini</small>
+        </div>
       </div>
 
       <section className="app-panel">
         <div className="app-panel-head">
           <div>
-            <span className="app-panel-icon">
-              <CalendarIcon size={19} />
-            </span>
             <div>
-              <h2>Cari & lihat</h2>
-              <p>Kode booking, nomor HP, atau nama pelanggan.</p>
+              <h2>Antrean {isToday ? 'hari ini' : 'tanggal ini'}</h2>
+              <p>{rows.length} booking, urut dari jam paling awal.</p>
             </div>
           </div>
+          <form
+            className="search-form search-inline"
+            action="/cashier"
+            method="get"
+          >
+            {isToday ? null : <input type="hidden" name="date" value={today} />}
+            <input
+              name="q"
+              defaultValue={query}
+              placeholder="Cari nama, nomor HP, atau kode"
+              aria-label="Cari booking pada tanggal ini"
+            />
+            <button className="btn btn-ghost btn-sm" type="submit">
+              Cari
+            </button>
+            {query ? (
+              <Link
+                className="btn btn-ghost btn-sm"
+                href={isToday ? '/cashier' : `/cashier?date=${today}`}
+              >
+                Reset
+              </Link>
+            ) : null}
+          </form>
         </div>
-
-        <form className="search-form" action="/cashier" method="get">
-          {isToday ? null : <input type="hidden" name="date" value={today} />}
-          <input
-            name="q"
-            defaultValue={query}
-            placeholder="BK... / 08... / nama"
-            aria-label="Cari booking pada tanggal ini"
-          />
-          <button className="btn btn-primary btn-sm" type="submit">
-            Cari
-          </button>
-          {query ? (
-            <Link
-              className="btn btn-ghost btn-sm"
-              href={isToday ? '/cashier' : `/cashier?date=${today}`}
-            >
-              Reset
-            </Link>
-          ) : null}
-        </form>
 
         {rows.length === 0 ? (
           <div className="app-empty">
             <InboxIcon size={28} />
-            <h3>Tidak ada booking.</h3>
+            <h3>{query ? 'Tidak ada yang cocok' : 'Belum ada booking'}</h3>
             <p>
               {query
-                ? 'Coba kata kunci lain.'
+                ? 'Coba kata kunci lain, atau tekan Reset.'
                 : isToday
-                  ? 'Hari ini belum ada booking yang masuk.'
+                  ? 'Booking dari web atau walk-in akan muncul di sini.'
                   : 'Tidak ada booking di tanggal ini.'}
             </p>
+            {!query && isToday ? (
+              <Link className="btn btn-primary btn-sm" href="/cashier/new">
+                + Tambah walk-in
+              </Link>
+            ) : null}
           </div>
         ) : (
           <div className="booking-list">
-            {rows.map((row) => (
-              <article className="booking-row" key={row.id}>
-                <div className="booking-row-time">
-                  <strong>{clock(row.startAt)}</strong>
-                  <span>{SOURCE_LABEL[row.source] ?? row.source}</span>
-                </div>
-                <div className="booking-row-main">
-                  <div>
+            {rows.map((row) => {
+              const name =
+                row.customerName ?? row.customerProfile ?? 'Pelanggan';
+              return (
+                <article
+                  className={`booking-row is-${row.status}`}
+                  key={row.id}
+                >
+                  <div className="booking-row-time">
+                    <strong>{clock(row.startAt)}</strong>
+                    <span>{SOURCE_LABEL[row.source] ?? row.source}</span>
+                  </div>
+                  <div className="booking-row-main">
                     <Link
                       className="customer-link"
                       href={`/cashier/customers/${row.customerId}`}
                     >
-                      {row.customerName ?? row.customerProfile ?? 'Pelanggan'}
+                      {name}
                     </Link>
-                    <span>{row.customerPhone}</span>
+                    <p className="booking-row-line">
+                      {row.serviceName} · bersama {row.barberName}
+                    </p>
+                    <p className="booking-row-meta">
+                      <a href={`tel:${row.customerPhone}`}>
+                        {row.customerPhone}
+                      </a>
+                      {row.externalId ? <code>{row.externalId}</code> : null}
+                    </p>
+                    {row.note ? (
+                      <p className="booking-row-note">Catatan: {row.note}</p>
+                    ) : null}
                   </div>
-                  <div>
-                    <span>{row.serviceName}</span>
-                    <span>Barber: {row.barberName}</span>
+                  <div className="booking-row-side">
+                    <BookingStatusActions
+                      bookingId={row.id}
+                      initialStatus={row.status}
+                      startAt={row.startAt.toISOString()}
+                    />
+                    <PaymentForm
+                      bookingId={row.id}
+                      defaultAmount={row.priceSnapshot}
+                      payment={
+                        row.paymentAmount
+                          ? {
+                              amount: row.paymentAmount,
+                              method: row.paymentMethod ?? 'cash',
+                            }
+                          : null
+                      }
+                      status={row.status}
+                    />
                   </div>
-                  {row.note ? <p>{row.note}</p> : null}
-                </div>
-                <div className="booking-row-side">
-                  <code>{row.externalId ?? '—'}</code>
-                  <PaymentForm
-                    bookingId={row.id}
-                    defaultAmount={row.priceSnapshot}
-                    payment={
-                      row.paymentAmount
-                        ? {
-                            amount: row.paymentAmount,
-                            method: row.paymentMethod ?? 'cash',
-                          }
-                        : null
-                    }
-                    status={row.status}
-                  />
-                  <BookingStatusActions
-                    bookingId={row.id}
-                    initialStatus={row.status}
-                    startAt={row.startAt.toISOString()}
-                  />
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </section>
-
     </>
   );
 }

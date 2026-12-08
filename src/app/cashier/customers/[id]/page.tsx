@@ -150,7 +150,7 @@ export default async function CustomerDetailPage({
         {rows.length === 0 ? (
           <div className="app-empty">
             <CalendarIcon size={28} />
-            <h3>Belum ada booking.</h3>
+            <h3>Belum ada booking</h3>
             <p>Pelanggan ini belum pernah booking.</p>
           </div>
         ) : (

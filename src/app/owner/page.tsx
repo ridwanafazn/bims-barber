@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { and, eq, gte, lt, sql } from 'drizzle-orm';
+import { and, asc, eq, gte, inArray, lt, sql } from 'drizzle-orm';
 import {
   ActivityIcon,
   ArrowUpRight,
@@ -14,10 +14,14 @@ import {
   adminUsers,
   barbers,
   bookings,
+  customers,
+  payments,
   services,
 } from '@/db/schema';
+import { rupiah } from '@/lib/pricing';
 import {
   addDaysToDateKey,
+  getZonedParts,
   toDateKey,
   zonedDateTimeToUtc,
 } from '@/lib/time';
@@ -25,8 +29,13 @@ import { requireStaff } from '@/server/auth/session';
 
 export const dynamic = 'force-dynamic';
 
+function clock(date: Date): string {
+  const parts = getZonedParts(date);
+  return `${String(parts.hour).padStart(2, '0')}:${String(parts.minute).padStart(2, '0')}`;
+}
+
 export default async function OwnerHomePage() {
-  const session = await requireStaff(['owner']);
+  await requireStaff(['owner']);
   const db = getDb();
   const today = toDateKey(new Date());
   const start = zonedDateTimeToUtc(today, 0);
@@ -39,6 +48,8 @@ export default async function OwnerHomePage() {
     activeStaff,
     activeServices,
     activeBarbers,
+    incomeToday,
+    upcoming,
   ] = await Promise.all([
     db
       .select({ count: sql<number>`count(*)::int` })
@@ -60,32 +71,69 @@ export default async function OwnerHomePage() {
       .select({ count: sql<number>`count(*)::int` })
       .from(barbers)
       .where(eq(barbers.active, true)),
+    db
+      .select({
+        total: sql<number>`coalesce(sum(${payments.amount}), 0)::int`,
+      })
+      .from(payments)
+      .where(
+        and(
+          eq(payments.status, 'paid'),
+          gte(payments.paidAt, start),
+          lt(payments.paidAt, end),
+        ),
+      ),
+    db
+      .select({
+        id: bookings.id,
+        startAt: bookings.startAt,
+        status: bookings.status,
+        customerName: customers.displayName,
+        serviceName: services.name,
+        barberName: barbers.name,
+      })
+      .from(bookings)
+      .innerJoin(customers, eq(customers.id, bookings.customerId))
+      .innerJoin(services, eq(services.id, bookings.serviceId))
+      .innerJoin(barbers, eq(barbers.id, bookings.barberId))
+      .where(
+        and(
+          gte(bookings.startAt, start),
+          lt(bookings.startAt, end),
+          inArray(bookings.status, ['pending', 'confirmed']),
+        ),
+      )
+      .orderBy(asc(bookings.startAt))
+      .limit(5),
   ]);
 
   const stats = [
     {
       label: 'Booking hari ini',
-      value: todayBookings[0]?.count ?? 0,
-      hint: 'Semua sumber',
-      icon: CalendarIcon,
+      value: String(todayBookings[0]?.count ?? 0),
+      hint:
+        upcoming.length > 0
+          ? `${upcoming.length} masih menunggu`
+          : 'tidak ada antrean tersisa',
+      lead: true,
+    },
+    {
+      label: 'Pemasukan hari ini',
+      value: rupiah(incomeToday[0]?.total ?? 0),
+      hint: 'cash + QRIS tercatat',
+      lead: false,
     },
     {
       label: '7 hari ke depan',
-      value: weekBookings[0]?.count ?? 0,
-      hint: 'Termasuk hari ini',
-      icon: CalendarIcon,
+      value: String(weekBookings[0]?.count ?? 0),
+      hint: 'booking, termasuk hari ini',
+      lead: false,
     },
     {
-      label: 'Staf aktif',
-      value: activeStaff[0]?.count ?? 0,
-      hint: 'Owner, kasir, barber',
-      icon: UserIcon,
-    },
-    {
-      label: 'Layanan aktif',
-      value: activeServices[0]?.count ?? 0,
-      hint: `${activeBarbers[0]?.count ?? 0} barber aktif`,
-      icon: ScissorsIcon,
+      label: 'Tim aktif',
+      value: String(activeStaff[0]?.count ?? 0),
+      hint: `${activeBarbers[0]?.count ?? 0} barber · ${activeServices[0]?.count ?? 0} layanan`,
+      lead: false,
     },
   ];
 
@@ -93,34 +141,68 @@ export default async function OwnerHomePage() {
     <>
       <div className="app-page-head">
         <div>
-          <h1>Ringkasan toko.</h1>
-          <p>
-            Angka booking dan tim. Rekap uang ada di menu Rekap.
-          </p>
+          <p className="app-kicker">Owner</p>
+          <h1>Ringkasan toko</h1>
+          <p>Gambaran hari ini. Detail uang ada di menu Rekap.</p>
         </div>
-        <Link className="btn btn-dark btn-sm" href="/cashier">
-          Buka kasir
-          <ArrowUpRight size={15} />
-        </Link>
+        <div className="app-head-actions">
+          <Link className="btn btn-primary" href="/cashier">
+            Buka kasir
+            <ArrowUpRight size={15} />
+          </Link>
+          <Link className="btn btn-ghost" href="/owner/reports">
+            Lihat rekap
+          </Link>
+        </div>
       </div>
 
-
-      <section className="stat-grid" aria-label="Ringkasan">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <article className="stat-card" key={stat.label}>
-              <span className="stat-icon">
-                <Icon size={18} />
-              </span>
-              <strong>{stat.value}</strong>
-              <span className="stat-label">{stat.label}</span>
-              <small>{stat.hint}</small>
-            </article>
-          );
-        })}
+      <section className="kpi-row" aria-label="Ringkasan">
+        {stats.map((stat) => (
+          <div className={`kpi ${stat.lead ? 'is-lead' : ''}`} key={stat.label}>
+            <span>{stat.label}</span>
+            <strong>{stat.value}</strong>
+            <small>{stat.hint}</small>
+          </div>
+        ))}
       </section>
 
+      <section className="app-panel" aria-label="Antrean berikutnya">
+        <div className="app-panel-head">
+          <div>
+            <div>
+              <h2>Antrean berikutnya</h2>
+              <p>Booking hari ini yang belum selesai.</p>
+            </div>
+          </div>
+          <Link className="btn btn-ghost btn-sm" href="/cashier">
+            Lihat semua
+          </Link>
+        </div>
+        {upcoming.length === 0 ? (
+          <div className="app-empty">
+            <InboxIcon size={26} />
+            <h3>Antrean kosong</h3>
+            <p>Tidak ada booking menunggu untuk hari ini.</p>
+          </div>
+        ) : (
+          <ul className="mini-queue">
+            {upcoming.map((row) => (
+              <li key={row.id}>
+                <strong>{clock(row.startAt)}</strong>
+                <span>
+                  <b>{row.customerName ?? 'Pelanggan'}</b>
+                  {row.serviceName} · {row.barberName}
+                </span>
+                <em className={`status-pill is-${row.status}`}>
+                  {row.status === 'pending' ? 'Menunggu' : 'Terkonfirmasi'}
+                </em>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <h2 className="section-label">Kelola toko</h2>
       <section className="quick-grid" aria-label="Aksi cepat">
         <Link className="quick-card" href="/owner/catalog">
           <ScissorsIcon size={20} />

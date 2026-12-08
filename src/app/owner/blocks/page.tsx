@@ -59,7 +59,8 @@ export default async function OwnerBlocksPage({
     <>
       <div className="app-page-head">
         <div>
-          <h1>Blokir jadwal.</h1>
+          <p className="app-kicker">Owner</p>
+          <h1>Blokir jadwal</h1>
           <p>
             Untuk istirahat, acara, atau libur khusus. Slot yang terblokir
             otomatis tidak bisa dipesan.
@@ -150,7 +151,7 @@ export default async function OwnerBlocksPage({
         {rows.length === 0 ? (
           <div className="app-empty">
             <CalendarIcon size={28} />
-            <h3>Belum ada blokir.</h3>
+            <h3>Belum ada blokir</h3>
             <p>Jadwal toko dan barber berjalan normal.</p>
           </div>
         ) : (
