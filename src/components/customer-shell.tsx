@@ -1,0 +1,68 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { LogOutIcon } from './icons';
+import { SiteHeader } from './site-header';
+import { logoutAction } from '@/app/login/actions';
+
+export function CustomerShell({
+  name,
+  phone,
+  section,
+  children,
+}: {
+  name: string;
+  phone: string;
+  section: 'riwayat' | 'keamanan';
+  children: ReactNode;
+}) {
+  return (
+    <div className="account-page">
+      <a className="skip-link" href="#account-main">
+        Lewati ke konten
+      </a>
+
+      <SiteHeader
+        current="account"
+        action={
+          <form action={logoutAction}>
+            <button className="btn btn-ghost btn-sm" type="submit">
+              <LogOutIcon size={15} />
+              Keluar
+            </button>
+          </form>
+        }
+      />
+
+      <main className="container account-main" id="account-main">
+        <h1 className="account-title">{name}</h1>
+        <p className="account-phone">{phone}</p>
+
+        <nav className="account-tabs" aria-label="Menu akun">
+          <Link
+            href="/account"
+            aria-current={section === 'riwayat' ? 'page' : undefined}
+          >
+            Booking saya
+          </Link>
+          <Link
+            href="/security"
+            aria-current={section === 'keamanan' ? 'page' : undefined}
+          >
+            Keamanan
+          </Link>
+        </nav>
+
+        {children}
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-bottom">
+          <span>© 2026 BIMS · Kasomalang, Subang Selatan</span>
+          <span className="footer-note">
+            Akun opsional. Booking tetap bisa tanpa login.
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

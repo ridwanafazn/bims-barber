@@ -1,0 +1,129 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { Brand } from '@/components/brand';
+import { ChatArtifact } from '@/components/chat-artifact';
+import { UserIcon } from '@/components/icons';
+import { SubmitButton } from '@/components/submit-button';
+import { getAppSession, sessionHome } from '@/server/auth/session';
+import { registerAction } from './actions';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Daftar akun',
+  description: 'Buat akun BIMS untuk melihat riwayat booking.',
+  robots: { index: false, follow: false },
+};
+
+const ERROR_MESSAGES: Record<string, string> = {
+  name: 'Nama minimal 2 karakter.',
+  phone: 'Nomor WhatsApp tidak valid.',
+  weak: 'Password minimal 8 karakter, berisi huruf dan angka.',
+  mismatch: 'Konfirmasi password tidak sama.',
+  exists: 'Nomor ini sudah punya akun. Silakan masuk.',
+};
+
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const session = await getAppSession();
+  if (session) redirect(sessionHome(session));
+
+  const { error } = await searchParams;
+
+  return (
+    <main className="login-page">
+      <section className="login-brand">
+        <div className="login-brand-top">
+          <Brand tone="light" href="/" />
+          <Link href="/">Landing</Link>
+        </div>
+
+        <div className="login-brand-copy">
+          <h1>Simpan riwayatmu.</h1>
+          <p>
+            Akun opsional. Booking tetap bisa tanpa akun; akun hanya membuat
+            riwayat dan booking berikutnya lebih cepat.
+          </p>
+        </div>
+
+        <ChatArtifact compact />
+
+        <p className="login-brand-note">BIMS · Kasomalang, Subang Selatan</p>
+      </section>
+
+      <section className="login-panel">
+        <div className="login-card">
+          <div className="login-card-head">
+            <span className="login-icon">
+              <UserIcon size={22} />
+            </span>
+            <h2>Buat akun</h2>
+            <p>Nomor WhatsApp + password.</p>
+          </div>
+
+          {error ? (
+            <p className="form-error" role="alert">
+              {ERROR_MESSAGES[error] ?? 'Pendaftaran gagal. Coba lagi.'}
+            </p>
+          ) : null}
+
+          <form action={registerAction} className="login-form">
+            <label htmlFor="name">Nama</label>
+            <input
+              id="name"
+              name="name"
+              autoComplete="name"
+              placeholder="Nama kamu"
+              required
+            />
+
+            <label htmlFor="phone">Nomor WhatsApp</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder="08xxxxxxxxxx"
+              required
+            />
+
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              required
+            />
+            <p className="login-hint">
+              Minimal 8 karakter, kombinasi huruf dan angka.
+            </p>
+
+            <label htmlFor="confirm">Ulangi password</label>
+            <input
+              id="confirm"
+              name="confirm"
+              type="password"
+              autoComplete="new-password"
+              required
+            />
+
+            <SubmitButton pendingLabel="Mendaftar…" className="btn btn-primary btn-block">
+              Daftar
+            </SubmitButton>
+          </form>
+
+          <p className="login-hint">
+            Sudah punya akun? <Link href="/login">Masuk</Link>. Booking
+            tanpa akun tetap bisa di <Link href="/booking">/booking</Link>.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}

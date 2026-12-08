@@ -1,0 +1,249 @@
+# 05 — Design & UX: BIMS Front Desk
+
+> **Sistem visual web:** lihat [DESIGN.md](../DESIGN.md). Dokumen ini fokus pada alur percakapan, copy, dan wireframe admin.
+
+| | |
+|---|---|
+| Status | Draft v0.1 |
+| Pemilik | Design |
+| Terakhir diperbarui | 20 Nov 2026 |
+| Dokumen terkait | [PRD](./02-prd.md) · [TRD](./04-trd.md) · [Analytics](./07-analytics.md) |
+
+---
+
+## 1. Prinsip
+
+1. **Terasa seperti adminnya, bukan bot.** Hangat, singkat, sabar. Boleh salah ketik sedikit; jangan kaku.
+2. **Satu pertanyaan per pesan.** Pelanggan sedang mungkin sambil kerja.
+3. **Jangan paksa pindah aplikasi.** Semua selesai di WhatsApp.
+4. **Diam itu fitur.** Saat admin ambil alih, bot berhenti.
+5. **Jujur saat tidak tahu.** "Saya cek dulu" lebih baik daripada mengarang.
+6. **Hormati waktu.** Jangan kirim promo di luar 09:00–20:00 WIB.
+
+---
+
+## 2. Tone of voice
+
+| Aturan | Baik | Hindari |
+|---|---|---|
+| Sapa "Kak" | "Siap kak, saya bantu." | "Anda", "Pelanggan yang terhormat" |
+| Maks 2 gelembung | Ringkasan + pertanyaan | Dinding teks 10 baris |
+| Maks 1 emoji | "✅" untuk konfirmasi | 🎉🔥💈✂️🙏😍 |
+| Bahasa mirroring | Pelanggan "punten" → "muhun/mangga" | Sunda berlebihan ke pelanggan berbahasa Indonesia |
+| Jam & tanggal jelas | "Jumat, 21 Nov · 16:00" | "besok sore" tanpa tanggal |
+| Harga eksplisit | "Rp 30.000, bayar di tempat" | "murah kok" |
+| Minta maaf sekali | "Maaf kak, slot itu baru diambil." | Minta maaf berulang |
+| Tidak menyalahkan | "Boleh saya bantu pilih yang lain?" | "Sistem error" |
+
+**Lexicon:** `mangga` (silakan), `muhun` (iya), `punten` (permisi/maaf), `siap` (ok), `kak` (sapaan netral).
+
+**Larangan:** jangan pernah menjanjikan diskon, gratis, atau slot yang tidak ada di katalog.
+
+---
+
+## 3. Alur percakapan + copy
+
+### 3.1 Tanya hari libur
+
+> **Pelanggan:** punten a alin libur leres?
+>
+> **BIMS:** Muhun kak, Alin libur tiap Kamis 🙏
+>
+> **BIMS:** Mau saya carikan slot Jumat sore sama Alin?
+
+### 3.2 Booking baru
+
+> **BIMS:** Mau cukur apa kak? Yang paling sering: **Cukur Saja** (30 menit, Rp 30.000) atau **Cukur + Cuci** (45 menit, Rp 45.000).
+>
+> **Pelanggan:** cukur aja
+>
+> **BIMS:** Siap. Mau sama Alin, atau bebas?
+>
+> **Pelanggan:** alin
+>
+> **BIMS:** Alin kosong Jumat 15:00, 16:00, dan 17:30. Pilih jam berapa kak?
+>
+> **Pelanggan:** 16
+>
+> **BIMS:** Ini ringkasannya:
+> • Cukur Saja · 30 menit
+> • Alin
+> • Jumat, 21 Nov · 16:00
+> • Rp 30.000, bayar di tempat
+>
+> Ketuk **YA** kalau sudah betul.
+>
+> `[YA]` `[UBAH]` `[BATAL]`
+
+### 3.3 Konfirmasi
+
+> **BIMS:** Booking masuk ✅
+> Kode: **BK261121001**
+> Jumat, 21 Nov · 16:00 sama Alin.
+>
+> Saya ingatkan H-1 ya kak.
+
+### 3.4 Slot baru saja diambil
+
+> **BIMS:** Maaf kak, 16:00 baru saja diambil.
+>
+> **BIMS:** Yang masih kosong: 15:00 atau 17:30. Mau saya amankan salah satu?
+
+### 3.5 Reminder H-1
+
+> **BIMS:** Halo kak, besok jam **16:00** kamu ada jadwal di BIMS sama **Alin**.
+>
+> Masih jadi?
+>
+> `[YA, DATANG]` `[UBAH JADWAL]` `[BATAL]`
+
+### 3.6 Waitlist
+
+> **BIMS:** Penuh semua kak. Mau saya masukkan antrean? Kalau ada yang batal, saya kabari duluan.
+>
+> **Pelanggan:** iya
+>
+> **BIMS:** Siap, kamu urutan pertama untuk Jumat sore sama Alin.
+
+Saat dapat slot:
+
+> **BIMS:** Kak, ada slot kosong **Jumat 16:00** sama Alin. Mau ambil?
+> Balas **YA** dalam 15 menit ya, biar tidak dilepas ke yang lain.
+
+### 3.7 Handoff
+
+> **BIMS:** Biar dibantu langsung sama admin ya kak, saya sambungkan dulu.
+
+### 3.8 Opt-out
+
+> **BIMS:** Siap kak, saya berhenti kirim info promo. Untuk pengingat jadwal yang sudah dibooking tetap saya kirim ya.
+
+### 3.9 Win-back (P1)
+
+> **BIMS:** Kak, sudah 6 minggu sejak cukur terakhir. Alin ada slot Selasa sore — mau saya bookingkan seperti biasa?
+
+### 3.10 Di luar jam operasional
+
+> **BIMS:** Makasih sudah chat kak. Sekarang di luar jam buka (09:00–19:00).
+> Saya bantu catat dulu — mau booking untuk besok?
+
+---
+
+## 4. Template WhatsApp
+
+| Nama | Kategori | Kapan | Variabel |
+|---|---|---|---|
+| `booking_confirmed` | Utility | Setelah booking | nama, layanan, barber, tanggal, jam, kode, harga |
+| `reminder_h1` | Utility | H-1 10:00 | nama, jam, barber |
+| `waitlist_offer` | Utility | Slot tersedia | nama, tanggal, jam, barber, batas waktu |
+| `booking_cancelled` | Utility | Setelah batal | nama, kode |
+| `winback_60d` | **Marketing** | 60 hari | nama, penawaran |
+| `review_request` | Marketing | H+1 | nama, link |
+
+Aturan Meta: di luar window 24 jam, hanya template yang boleh dikirim. Marketing wajib opt-in.
+
+---
+
+## 5. Admin console
+
+### 5.1 Peta layar
+
+| Layar | Isi | Aksi utama |
+|---|---|---|
+| **Inbox** | Percakapan `human`, urut terbaru | Balas, ambil alih, kembalikan ke bot |
+| **Hari ini** | Timeline per barber | Tandai selesai / no-show |
+| **Waitlist** | Antrean + tawaran aktif | Tawarkan, batalkan, konversi |
+| **Kampanye** | Segment, template, jadwal | Preview, jadwalkan |
+| **Pengaturan** | Jam, buffer, auto-confirm, kata kunci handoff | Simpan |
+| **Audit** | Log aksi admin & bot | Filter |
+
+### 5.2 Wireframe Inbox
+
+```
+┌─────────────────────────────────────┐
+│ BIMS · Inbox            [Hari ini]  │
+├─────────────────────────────────────┤
+│ ● Rian · 2 mnt · butuh admin        │
+│   "kalau telat 10 menit masih..."   │
+├─────────────────────────────────────┤
+│ ○ Siti · 14 mnt · bot               │
+│   "mau reschedule ke sabtu"         │
+└─────────────────────────────────────┘
+        ↓ pilih
+┌─────────────────────────────────────┐
+│ Rian                  [Ambil alih]  │
+│ ─────────────────────────────────── │
+│ (riwayat percakapan + konteks)      │
+│ Booking: BK261121001 · Jumat 16:00  │
+├─────────────────────────────────────┤
+│ [ Tulis balasan... ]        [Kirim] │
+└─────────────────────────────────────┘
+```
+
+Konteks wajib tampil di samping percakapan: booking aktif, kunjungan terakhir, barber favorit, status opt-in.
+
+---
+
+## 6. Landing page (P1)
+
+Struktur:
+
+1. **Hero** — "Cukur bukan cuma rapi. Konsultasi dulu, baru potong." + CTA WhatsApp + jam + lokasi.
+2. **Layanan & harga** — dari katalog Postgres, tampilkan durasi.
+3. **Barber** — foto, spesialisasi, hari libur.
+4. **Galeri** — hasil cukur (embed IG / foto terkurasi).
+5. **Bukti sosial** — rating Google, 3 testimoni.
+6. **FAQ** — booking, parkir, telat, pembayaran.
+7. **Lokasi & jam** — peta, tombol "Buka di Maps".
+8. **CTA sticky** — WhatsApp.
+
+Teknis: statis/ISR, `<LocalBusiness>` + `<BarberShop>` schema, OG image, LCP < 2,5s, tanpa library berat.
+
+---
+
+## 7. Design token
+
+| Token | Nilai | Sumber |
+|---|---|---|
+| `--green` | `#0f4d3b` | Warna existing |
+| `--green-2` | `#17634d` | Existing |
+| `--bg` | `#eef2f0` | Existing |
+| `--text` | `#17221e` | Existing |
+| `--muted` | `#74817c` | Existing |
+| `--danger` | `#c94b4b` | Existing |
+| `--radius` | `16px` | Existing |
+| Font | Inter | Existing |
+| Spacing | 4 / 8 / 12 / 16 / 24 / 32 | Baru |
+| Tap target | min 44×44 px | Aksesibilitas |
+
+---
+
+## 8. Do / Don't
+
+| Do | Don't |
+|---|---|
+| Tampilkan harga sebelum minta konfirmasi | Minta nomor WA lagi (sudah tahu) |
+| Tawarkan 2 alternatif saat slot penuh | Hanya bilang "penuh" |
+| Ingatkan bahwa bayar di tempat | Klaim "sudah dibayar" |
+| Beri estimasi waktu balasan admin | "Mohon ditunggu" tanpa batas |
+| Gunakan tombol untuk pilihan penting | Paksa pelanggan mengetik ulang detail |
+
+---
+
+## 9. Aksesibilitas
+
+- Kontras teks ≥ 4,5:1.
+- Status jangan hanya warna (selalu ada label).
+- Template WA tidak boleh mengandalkan gambar untuk informasi penting.
+- Semua aksi admin bisa dilakukan dengan keyboard.
+
+---
+
+## 10. Yang perlu diputuskan
+
+| # | Pertanyaan | Dampak |
+|---|---|---|
+| D-01 | Sapaan default "Kak" atau "A"? | Nada brand |
+| D-02 | Seberapa banyak Sunda boleh dipakai? | Konsistensi |
+| D-03 | Auto-confirm booking atau tetap Pending? | Copy konfirmasi |
+| D-04 | Nama produk publik: "BIMS Front Desk" atau nama lain? | Brand |

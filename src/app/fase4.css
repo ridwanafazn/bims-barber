@@ -1,0 +1,313 @@
+/* ------------------------------------------------------------------ */
+/* Fase 4 — payments, reports, print                                    */
+/* ------------------------------------------------------------------ */
+
+.report-date-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.report-date-bar .search-form {
+  margin-bottom: 0;
+}
+
+.report-date-bar label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.report-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.report-tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    background 0.16s var(--ease),
+    color 0.16s var(--ease);
+}
+
+.report-tab.is-active {
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.report-metric {
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.report-metric span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.report-metric strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-metric small {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.cash-close-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cash-close-grid > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.cash-close-grid span {
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.cash-close-grid strong {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cash-close-grid .is-ok {
+  border-color: var(--green-soft);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.cash-close-grid .is-warn {
+  border-color: var(--amber-soft);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.report-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.report-columns .app-panel {
+  margin-bottom: 0;
+}
+
+.report-list {
+  display: grid;
+  gap: 0;
+}
+
+.report-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-row:last-child {
+  border-bottom: 0;
+}
+
+.report-row span {
+  font-size: 0.8rem;
+}
+
+.report-row strong {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.report-row small {
+  grid-column: 1 / -1;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.report-small {
+  margin-top: 14px;
+}
+
+.report-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-channels span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.payment-badge {
+  display: grid;
+  justify-items: end;
+  gap: 0;
+  padding: 4px 9px;
+  border: 1px solid var(--green-soft);
+  border-radius: var(--radius-md);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.payment-badge span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.payment-badge strong {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-badge small {
+  font-size: 0.62rem;
+}
+
+.payment-action {
+  position: relative;
+}
+
+.status-action.is-pay {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--forest-ink);
+}
+
+.payment-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 92px;
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.68rem;
+}
+
+.payment-form select {
+  width: 68px;
+}
+
+@media (max-width: 1000px) {
+  .report-grid,
+  .cash-close-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .report-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .report-grid,
+  .cash-close-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-form {
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .admin-sidebar,
+  .admin-topbar,
+  .site-header,
+  .site-footer,
+  .report-date-bar,
+  .app-head-actions,
+  .action-toast,
+  .status-actions,
+  .payment-action,
+  .payment-badge,
+  .app-note {
+    display: none !important;
+  }
+
+  .admin-shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .admin-main {
+    padding: 0;
+  }
+
+  .app-content {
+    max-width: none;
+  }
+
+  .app-panel,
+  .report-metric,
+  .cash-close-grid > div {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .app-panel {
+    border-color: #bbb;
+  }
+}
