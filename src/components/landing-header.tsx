@@ -7,11 +7,7 @@ import { ArrowUpRight } from './icons';
 import { MobileMenu } from './mobile-menu';
 
 // Tautan yang sama dengan .float-nav, ditampilkan di menu hamburger (mobile).
-const MENU_LINKS = [
-  { href: '#cara', label: 'Cara booking' },
-  { href: '#lokasi', label: 'Lokasi' },
-  { href: '/booking/manage', label: 'Kelola booking' },
-];
+const MENU_LINKS = [{ href: '/booking/manage', label: 'Kelola booking' }];
 
 // Klik 3x di ruang kosong bagian tengah navbar -> /dashboard
 // (sudah masuk: beranda perannya; belum: halaman masuk).
@@ -40,8 +36,6 @@ export function LandingHeader({
         <Brand compact />
         <span className="float-gap" aria-hidden="true" />
         <nav className="float-nav" aria-label="Navigasi utama">
-          <a href="#cara">Cara booking</a>
-          <a href="#lokasi">Lokasi</a>
           <a href="/booking/manage">Kelola booking</a>
         </nav>
         <a className="btn btn-dark btn-sm" href={ctaHref}>

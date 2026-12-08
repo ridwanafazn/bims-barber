@@ -36,13 +36,17 @@ export async function sendBookingRecap(
     );
     const name = booking.customerName ?? 'kak';
     const site = process.env.NEXT_PUBLIC_SITE_URL ?? '';
+    // Tautan langsung: kode dan nomor sudah terisi, halaman kelola langsung mencari.
+    const manageUrl = `${site}/booking/manage?code=${encodeURIComponent(
+      booking.externalId ?? code,
+    )}&phone=${encodeURIComponent(booking.customerPhone)}`;
     const detail = `• ${date} · ${time}\n• ${booking.serviceName} sama ${booking.barberName}\n• Kode: ${booking.externalId}`;
 
     const text =
       kind === 'created'
-        ? `Halo ${name}, booking BIMS kamu tercatat ✅\n${detail}\n\nBayar di tempat. Mau batal atau cek lagi: ${site}/booking/manage`
+        ? `Halo ${name}, booking BIMS kamu tercatat ✅\n${detail}\n\nBayar di tempat. Mau batal atau cek lagi: ${manageUrl}`
         : kind === 'rescheduled'
-          ? `Halo ${name}, jadwal BIMS kamu sudah diganti ✅\n${detail}\n\nBayar di tempat. Cek lagi: ${site}/booking/manage`
+          ? `Halo ${name}, jadwal BIMS kamu sudah diganti ✅\n${detail}\n\nBayar di tempat. Cek lagi: ${manageUrl}`
           : `Halo ${name}, booking BIMS kamu sudah dibatalkan.\n${detail}\n\nMau booking lagi: ${site}/booking`;
 
     await sendTextMessage(booking.customerPhone, text);

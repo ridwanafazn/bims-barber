@@ -13,10 +13,14 @@ export const metadata: Metadata = {
 export default async function ManageBookingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ code?: string | string[] }>;
+  searchParams: Promise<{
+    code?: string | string[];
+    phone?: string | string[];
+  }>;
 }) {
-  const { code } = await searchParams;
+  const { code, phone } = await searchParams;
   const initialCode = typeof code === 'string' ? code.slice(0, 40) : '';
+  const initialPhone = typeof phone === 'string' ? phone.slice(0, 20) : '';
   return (
     <div className="booking-page">
       <a className="skip-link" href="#manage-main">
@@ -42,7 +46,10 @@ export default async function ManageBookingPage({
           </div>
         </section>
 
-        <ManageBookingForm initialCode={initialCode} />
+        <ManageBookingForm
+          initialCode={initialCode}
+          initialPhone={initialPhone}
+        />
       </main>
 
       <footer className="site-footer">

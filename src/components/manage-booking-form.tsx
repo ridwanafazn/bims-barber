@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Booking = {
   externalId: string;
@@ -64,11 +64,13 @@ function whenParts(iso: string) {
 
 export function ManageBookingForm({
   initialCode = '',
+  initialPhone = '',
 }: {
   initialCode?: string;
+  initialPhone?: string;
 }) {
   const [code, setCode] = useState(initialCode.toUpperCase());
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(initialPhone);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [loading, setLoading] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -143,8 +145,7 @@ export function ManageBookingForm({
     }
   }
 
-  async function lookup(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function runLookup(lookupCode: string, lookupPhone: string) {
     setError('');
     setNotice('');
     setChanging(false);
@@ -154,8 +155,8 @@ export function ManageBookingForm({
     try {
       const response = await fetch(
         `/api/booking/manage?code=${encodeURIComponent(
-          code.trim(),
-        )}&phone=${encodeURIComponent(phone.trim())}`,
+          lookupCode.trim(),
+        )}&phone=${encodeURIComponent(lookupPhone.trim())}`,
         { cache: 'no-store' },
       );
       const data = (await response.json()) as {
@@ -175,6 +176,20 @@ export function ManageBookingForm({
       setLoading(false);
     }
   }
+
+  function lookup(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void runLookup(code, phone);
+  }
+
+  // Tautan dari WhatsApp membawa kode dan nomor: langsung cari, tanpa mengetik.
+  const autoLookedUp = useRef(false);
+  useEffect(() => {
+    if (autoLookedUp.current || !initialCode || !initialPhone) return;
+    autoLookedUp.current = true;
+    void runLookup(initialCode.toUpperCase(), initialPhone);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function cancel() {
     if (!booking) return;
