@@ -4,6 +4,14 @@ import { useRouter } from 'next/navigation';
 import type { MouseEvent } from 'react';
 import { Brand } from './brand';
 import { ArrowUpRight } from './icons';
+import { MobileMenu } from './mobile-menu';
+
+const MENU_LINKS = [
+  { href: '#layanan', label: 'Layanan' },
+  { href: '#cara', label: 'Cara booking' },
+  { href: '#lokasi', label: 'Lokasi' },
+  { href: '/booking/manage', label: 'Kelola booking' },
+];
 
 // Klik 3x di ruang kosong bagian tengah navbar -> /dashboard
 // (sudah masuk: beranda perannya; belum: halaman masuk).
@@ -41,6 +49,7 @@ export function LandingHeader({
           {ctaLabel}
           <ArrowUpRight size={16} />
         </a>
+        <MobileMenu variant="float" links={MENU_LINKS} />
       </div>
     </header>
   );

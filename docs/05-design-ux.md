@@ -290,3 +290,7 @@ Keputusan: [ADR-026](./09-decisions.md). Berkas: `src/app/depth.css` (dimuat pal
 **Tata letak panel:** konten dibatasi 1260 px dan dipusatkan. Kasir memakai dua kolom (antrean | kolom samping berisi "Giliran berikutnya" dan "Kas tanggal ini" termasuk daftar belum dibayar); Owner memakai antrean | pintasan kelola. Di bawah 1180 px kolom samping pindah ke atas antrean.
 
 **Batasan:** jangan menambah arsiran/garis diagonal, gradasi lembut, kilap (gloss), atau bayangan neon. Tekstur hanya boleh halus; bila terlihat "kotor" di layar nyata, turunkan alpha di `--grain-dark`. Cetak (print) mematikan tekstur dan bayangan.
+
+## 13. Navigasi mobile: hamburger (9 Des 2026)
+
+Di layar ≤ 760 px navbar publik memakai tombol hamburger (`src/components/mobile-menu.tsx`) yang membuka panel tautan di bawah navbar. Dipakai di dua tempat: navbar mengambang beranda (Layanan, Cara booking, Lokasi, Kelola booking; tombol "Booking" tetap terlihat di samping hamburger) dan `SiteHeader` halaman booking, kelola booking, dan akun (Beranda, Booking, Kelola booking, Akun; halaman aktif ditandai). Panel menutup lewat pilih tautan, `Esc`, ketuk di luar, atau pindah halaman. Target sentuh 44 px; animasi mati bila `prefers-reduced-motion`. Panel staf tetap memakai tombol sidebar sendiri.

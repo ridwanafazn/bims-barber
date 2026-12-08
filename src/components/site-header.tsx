@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Brand } from './brand';
+import { MobileMenu } from './mobile-menu';
 
 // Satu header untuk semua halaman publik & akun pelanggan, supaya menu
 // selalu sama. "Akun" mengarah ke /dashboard: belum masuk -> halaman masuk,
@@ -37,6 +38,14 @@ export function SiteHeader({
           ))}
         </nav>
         {action ? <div className="pub-action">{action}</div> : null}
+        <MobileMenu
+          variant="bar"
+          links={LINKS.map((link) => ({
+            href: link.href,
+            label: link.label,
+            current: current === link.key,
+          }))}
+        />
       </div>
     </header>
   );
