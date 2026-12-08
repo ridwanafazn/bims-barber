@@ -6,6 +6,7 @@ import { Brand } from './brand';
 import { ArrowUpRight } from './icons';
 import { MobileMenu } from './mobile-menu';
 
+// Tautan yang sama dengan .float-nav, ditampilkan di menu hamburger (mobile).
 const MENU_LINKS = [
   { href: '#layanan', label: 'Layanan' },
   { href: '#cara', label: 'Cara booking' },
