@@ -287,10 +287,14 @@ Keputusan: [ADR-026](./09-decisions.md). Berkas: `src/app/depth.css` (dimuat pal
 | Tiket | Kartu booking punya garis sobekan putus-putus dan lubang di tepi; garis kiri berwarna menurut status |
 | Peta | Bingkai putih tebal seperti foto cetak |
 
-**Tata letak panel:** konten dibatasi 1260 px dan dipusatkan. Kasir memakai dua kolom (antrean | kolom samping berisi "Giliran berikutnya" dan "Kas tanggal ini" termasuk daftar belum dibayar); Owner memakai antrean | pintasan kelola. Di bawah 1180 px kolom samping pindah ke atas antrean.
+**Tata letak panel:** konten dibatasi 1260 px dan dipusatkan. Kasir memakai dua kolom (antrean | kolom samping berisi "Giliran berikutnya" dan "Kas tanggal ini" termasuk daftar belum dibayar); Owner memakai satu kolom: KPI lalu antrean (pintasan kelola dihapus karena menggandakan sidebar). Di bawah 1180 px kolom samping pindah ke atas antrean.
 
 **Batasan:** jangan menambah arsiran/garis diagonal, gradasi lembut, kilap (gloss), atau bayangan neon. Tekstur hanya boleh halus; bila terlihat "kotor" di layar nyata, turunkan alpha di `--grain-dark`. Cetak (print) mematikan tekstur dan bayangan.
 
 ## 13. Navigasi mobile: hamburger (9 Des 2026)
 
 Di layar ≤ 760 px navbar publik memakai tombol hamburger (`src/components/mobile-menu.tsx`) yang membuka panel tautan di bawah navbar. Dipakai di dua tempat: navbar mengambang beranda (Layanan, Cara booking, Lokasi, Kelola booking; tombol "Booking" tetap terlihat di samping hamburger) dan `SiteHeader` halaman booking, kelola booking, dan akun (Beranda, Booking, Kelola booking, Akun; halaman aktif ditandai). Panel menutup lewat pilih tautan, `Esc`, ketuk di luar, atau pindah halaman. Target sentuh 44 px; animasi mati bila `prefers-reduced-motion`. Panel staf tetap memakai tombol sidebar sendiri.
+
+## 14. Tipografi: Bebas Neue + Poppins (9 Des 2026)
+
+Mengikuti thecutrumah.com. **Bebas Neue** untuk judul (h1–h4, otomatis huruf besar), nama brand, angka KPI, jam, dan angka ringkasan. **Poppins** (400/500/600/700) untuk semua teks isi, formulir, dan tombol. Dimuat lewat `@fontsource/bebas-neue` dan `@fontsource/poppins` (subset latin) di `src/app/layout.tsx`; variabel `--font-display` dan `--font-sans` di `globals.css`. Bebas Neue hanya punya satu bobot, jadi `font-synthesis-weight: none` dipasang agar browser tidak membuat bold palsu. Elemen kecil berfont judul (nama brand, judul tiket, angka KPI) dibesarkan di akhir `depth.css` karena Bebas Neue lebih sempit. Menggantikan Bricolage Grotesque + Archivo (paketnya sudah dicabut).

@@ -480,6 +480,19 @@ Catatan keputusan arsitektur & produk. Satu keputusan, satu entri. Jangan dihapu
 
 **Alternatif ditolak.** Gradasi lembut dan efek kaca (glassmorphism) — ditolak klien. Foto latar — tidak ada aset dan memperberat halaman.
 
+
+## ADR-027 — Tipografi: Bebas Neue + Poppins
+
+**Status:** Accepted · **Tanggal:** 9 Des 2026
+
+**Konteks.** Klien meminta font Bebas Neue dan Poppins, atau mengikuti thecutrumah.com. Situs tersebut memakai Bebas Neue untuk judul dan Poppins untuk isi (dicek dari CSS-nya).
+
+**Keputusan.** Judul (h1–h4), nama brand, angka KPI, dan jam memakai Bebas Neue; semua teks isi, formulir, dan tombol memakai Poppins 400/500/600/700. Dimuat lewat `@fontsource/bebas-neue` dan `@fontsource/poppins` (subset latin, ±45 KB woff2). Menggantikan Bricolage Grotesque dan Archivo; paketnya dicabut. Bebas Neue hanya satu bobot, maka `font-synthesis-weight: none` dipasang dan elemen kecil berfont judul dibesarkan.
+
+**Konsekuensi.** Poppins ±8 % lebih lebar sehingga layout padat (baris antrean kasir, pil navbar di 360 px) perlu disesuaikan — dicatat di [rencana 17](./17-rencana-ui-ux-9-des-2026.md) (A3, A4, B3). Judul otomatis huruf besar.
+
+**Alternatif ditolak.** Mempertahankan font lama — tidak sesuai permintaan klien. Tinos (serif di thecutrumah.com) — tidak dipakai di BIMS.
+
 ---
 
 ## Template ADR baru

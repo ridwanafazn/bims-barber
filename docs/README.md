@@ -25,6 +25,7 @@ Dokumen kerja proyek. Semua keputusan produk, data, teknis, dan desain harus bis
 | 14 | [Model Managed Service](./14-managed-service.md) | Scope, SLA, roadmap, komersial, exit plan | Klien, PM | Living |
 | 15 | [Arsitektur Sederhana](./15-simplified-architecture.md) | Postgres + WhatsApp, tanpa Apps Script/AI | Eng, PM | Living |
 | 16 | [Peran, Rekap, Responsif, Channel](./16-peran-rekap-channel.md) | Siapa login, rekap apa, responsif, Fonnte vs Meta | Semua | Disepakati |
+| 17 | [Rencana UI/UX 9 Des 2026](./17-rencana-ui-ux-9-des-2026.md) | Temuan tinjauan klien, analisis, paket kerja, urutan rilis | Eng, design, klien | Rencana |
 
 ## Urutan baca per peran
 

@@ -8,7 +8,6 @@ import { MobileMenu } from './mobile-menu';
 
 // Tautan yang sama dengan .float-nav, ditampilkan di menu hamburger (mobile).
 const MENU_LINKS = [
-  { href: '#layanan', label: 'Layanan' },
   { href: '#cara', label: 'Cara booking' },
   { href: '#lokasi', label: 'Lokasi' },
   { href: '/booking/manage', label: 'Kelola booking' },
@@ -41,7 +40,6 @@ export function LandingHeader({
         <Brand compact />
         <span className="float-gap" aria-hidden="true" />
         <nav className="float-nav" aria-label="Navigasi utama">
-          <a href="#layanan">Layanan</a>
           <a href="#cara">Cara booking</a>
           <a href="#lokasi">Lokasi</a>
           <a href="/booking/manage">Kelola booking</a>

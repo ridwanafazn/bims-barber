@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/archivo';
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
 import './globals.css';
 import './fase3.css';
 import './fase4.css';
@@ -21,8 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'BIMS' }],
   openGraph: {
     title: 'BIMS — Konsultan Rambut di Kasomalang',
-    description:
-      'Konsultasi dulu, baru potong. Booking online, tanpa antre.',
+    description: 'Konsultasi dulu, baru potong. Booking online, tanpa antre.',
     locale: 'id_ID',
     type: 'website',
   },

@@ -577,21 +577,18 @@ body {
 }
 
 /* Kolom samping kasir */
-.cashier-layout,
-.owner-layout {
+.cashier-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 328px;
   gap: 22px;
   align-items: start;
 }
 
-.cashier-layout > .app-panel,
-.owner-layout > .app-panel {
+.cashier-layout > .app-panel {
   margin-bottom: 0;
 }
 
-.cashier-rail,
-.owner-rail {
+.cashier-rail {
   position: sticky;
   top: 20px;
   display: grid;
@@ -719,15 +716,6 @@ body {
   color: var(--green);
 }
 
-.owner-rail .section-label {
-  margin-top: 0;
-}
-
-.owner-rail .quick-grid {
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
 /* Keadaan kosong: kertas polos */
 .app-empty {
   background-color: var(--paper);
@@ -737,8 +725,7 @@ body {
 /* ---------- Responsif ---------- */
 
 @media (max-width: 1180px) {
-  .cashier-layout,
-  .owner-layout {
+  .cashier-layout {
     grid-template-columns: 1fr;
   }
 
@@ -747,10 +734,6 @@ body {
     order: -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-  }
-
-  .owner-rail {
-    position: static;
   }
 }
 
@@ -802,5 +785,138 @@ body {
   .menu-btn,
   .menu-panel {
     transition: none;
+  }
+}
+
+/* ---------- Tipografi: Bebas Neue (judul) + Poppins (isi) ---------- */
+/* Mengikuti thecutrumah.com. Bebas Neue hanya punya satu bobot, jadi      */
+/* bobot tebal tidak boleh disintesis browser.                             */
+
+:root {
+  font-synthesis-weight: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(3.4rem, 8vw, 6.6rem);
+  line-height: 0.9;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  line-height: 0.96;
+}
+
+h3 {
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+/* Bebas Neue lebih sempit: elemen kecil berfont judul dibesarkan agar tetap terbaca */
+.brand-text strong {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.ticket-title,
+.pick-main strong,
+.static-map-card strong,
+.next-name {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+.booking-row-time strong,
+.mini-queue strong,
+.schedule-time {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.kpi strong,
+.stat-card strong,
+.metric-group dd,
+.report-metric strong {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.kpi strong {
+  font-size: clamp(2.2rem, 3vw, 2.9rem);
+}
+
+.stat-card strong {
+  font-size: 2.6rem;
+}
+
+.report-metric strong {
+  font-size: 2rem;
+}
+
+.metric-group dd {
+  font-size: 1.8rem;
+}
+
+.next-time {
+  font-size: 4rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.step-num,
+.booking-steps li > span {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.chat-avatar,
+.thread-avatar {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Baris antrean: kolom samping turun bila ruang sempit ---------- */
+/* Poppins lebih lebar; di panel dua kolom nama pelanggan tertimpa blok     */
+/* pembayaran. Daftar menjadi container, bukan bergantung pada lebar layar. */
+
+.booking-list {
+  container-type: inline-size;
+}
+
+.payment-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 10px;
+}
+
+@container (max-width: 860px) {
+  .booking-row:not(.booking-row-account) {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  .booking-row:not(.booking-row-account) .booking-row-side {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
   }
 }

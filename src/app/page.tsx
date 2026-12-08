@@ -75,7 +75,7 @@ export default function LandingPage() {
               </dl>
             </div>
 
-            <div className="hero-art" id="layanan">
+            <div className="hero-art">
               <div className="pick">
                 <h2 className="pick-title">Pilih layanan</h2>
                 <ul className="pick-list">
@@ -83,7 +83,9 @@ export default function LandingPage() {
                     <a href={primaryUrl}>
                       <span className="pick-main">
                         <strong>Konsultasi</strong>
-                        <span>Bentuk wajah, tekstur, dan rutinitas rambutmu.</span>
+                        <span>
+                          Bentuk wajah, tekstur, dan rutinitas rambutmu.
+                        </span>
                       </span>
                       <span className="pick-meta">
                         60 menit
@@ -129,8 +131,8 @@ export default function LandingPage() {
             <div className="section-intro">
               <h2>Tiga langkah, tanpa antre.</h2>
               <p>
-                Kamu tidak perlu datang untuk bertanya. Pilih sendiri dari
-                web, bukti booking langsung masuk ke WhatsApp-mu.
+                Kamu tidak perlu datang untuk bertanya. Pilih sendiri dari web,
+                bukti booking langsung masuk ke WhatsApp-mu.
               </p>
             </div>
 
@@ -171,9 +173,7 @@ export default function LandingPage() {
 
         <section className="section section-manifesto">
           <div className="container manifesto">
-            <h2>
-              Rambut yang tepat dimulai dari pertanyaan yang tepat.
-            </h2>
+            <h2>Rambut yang tepat dimulai dari pertanyaan yang tepat.</h2>
             <div className="manifesto-body">
               <p>
                 Kami tidak mulai dari gunting. Kami mulai dari melihat

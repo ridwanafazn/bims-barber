@@ -19,9 +19,8 @@
   --red-soft: #f4dcd7;
   --radius: 14px;
   --max: 1180px;
-  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui,
-    sans-serif;
-  --font-sans: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --radius-xs: 4px;
