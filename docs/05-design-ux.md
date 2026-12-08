@@ -279,8 +279,8 @@ Keputusan: [ADR-026](./09-decisions.md). Berkas: `src/app/depth.css` (dimuat pal
 
 | Lapisan | Aturan |
 |---|---|
-| Kertas | Bintik halus (SVG noise, ±3%) di latar halaman, panel, dan kartu. Permukaan hijau memakai bintik terang + **pinstripe** tipis (kain jas) |
-| Tiang barber | Garis diagonal krem · hijau · limau, 4 px per warna. Dipakai hemat: tepi bawah hero, tepi atas footer, atas sidebar, tepi atas kartu "Pilih layanan" dan "Giliran berikutnya", sisi kanan panel login |
+| Kertas | Bintik halus (SVG noise, ±3%) di latar halaman, panel, dan kartu. Permukaan hijau memakai bintik terang saja |
+| Arsiran | **Tidak ada.** Tanpa garis diagonal, pinstripe, atau pola tiang barber di halaman mana pun (dihapus 8 Des 2026 atas permintaan klien) |
 | Bayangan | Tiga lapis: tepi atas terang, bayangan kontak, bayangan jatuh lembut (`--lift`, `--lift-hover`). Tanpa gradasi dan tanpa kilap |
 | Tombol | Tepi bawah keras 3 px (limau: `#9db43b`, gelap: `#04140f`); saat ditekan turun 2–3 px |
 | Isian | Terbenam (inset); fokus berhalo limau |
@@ -289,4 +289,4 @@ Keputusan: [ADR-026](./09-decisions.md). Berkas: `src/app/depth.css` (dimuat pal
 
 **Tata letak panel:** konten dibatasi 1260 px dan dipusatkan. Kasir memakai dua kolom (antrean | kolom samping berisi "Giliran berikutnya" dan "Kas tanggal ini" termasuk daftar belum dibayar); Owner memakai antrean | pintasan kelola. Di bawah 1180 px kolom samping pindah ke atas antrean.
 
-**Batasan:** jangan menambah gradasi lembut, kilap (gloss), atau bayangan neon. Tekstur hanya boleh halus; bila terlihat "kotor" di layar nyata, turunkan alpha di `--grain-dark`. Cetak (print) mematikan tekstur dan bayangan.
+**Batasan:** jangan menambah arsiran/garis diagonal, gradasi lembut, kilap (gloss), atau bayangan neon. Tekstur hanya boleh halus; bila terlihat "kotor" di layar nyata, turunkan alpha di `--grain-dark`. Cetak (print) mematikan tekstur dan bayangan.

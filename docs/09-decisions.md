@@ -472,7 +472,9 @@ Catatan keputusan arsitektur & produk. Satu keputusan, satu entri. Jangan dihapu
 
 **Konteks.** Tampilan sebelumnya rata dan terasa membosankan. Klien meminta tekstur, kedalaman, dan visual sederhana yang relevan, tetapi tanpa efek kilap atau gradasi yang mengganggu; bayangan boleh.
 
-**Keputusan.** Lapisan visual tambahan di `src/app/depth.css`: bintik kertas halus, pinstripe pada permukaan hijau, garis tiang barber sebagai aksen hemat, bayangan berlapis, tombol bertepi keras yang bisa "ditekan", isian terbenam, kartu booking bergaya tiket. Garis diagonal dibuat dengan `repeating-linear-gradient` bertitik henti keras (pola, bukan gradasi warna). Tata letak panel kasir dan owner dibagi dua kolom dengan kolom samping yang berisi informasi yang dibutuhkan saat bekerja.
+**Keputusan.** Lapisan visual tambahan di `src/app/depth.css`: bintik kertas halus, bayangan berlapis, tombol bertepi keras yang bisa "ditekan", isian terbenam, kartu booking bergaya tiket. Tata letak panel kasir dan owner dibagi dua kolom dengan kolom samping yang berisi informasi yang dibutuhkan saat bekerja.
+
+**Revisi (8 Des 2026).** Pinstripe pada permukaan hijau, garis tiang barber, dan pola garis di keadaan kosong awalnya ikut ditambahkan, lalu dihapus semua atas permintaan klien: arsiran diagonal terasa mengganggu. Aturan tetap: tidak ada arsiran/garis diagonal di halaman mana pun.
 
 **Konsekuensi.** Berkas CSS bertambah ±19 KB (tidak terkompresi); tekstur adalah SVG kecil yang di-tile sehingga tidak ada gambar besar. Perlu dicek di layar nyata bahwa bintik tidak terlihat kotor. Cetak dibersihkan lewat `@media print`.
 

@@ -1,9 +1,9 @@
 /* ------------------------------------------------------------------ */
-/* Kedalaman & tekstur — "kertas, tinta, tiang barber"                  */
+/* Kedalaman & tekstur — "kertas dan tinta"                            */
 /*                                                                      */
 /* Aturan: tanpa gradasi lembut dan tanpa kilap. Kedalaman datang dari  */
 /* bayangan berlapis, tepi keras (seperti tombol fisik), dan tekstur    */
-/* kertas halus. Motif relevan: garis tiang barber dan kain pinstripe.  */
+/* kertas halus. Tanpa arsiran / garis diagonal di mana pun.            */
 /* Dimuat paling akhir; menimpa gaya datar di globals/panel.            */
 /* ------------------------------------------------------------------ */
 
@@ -11,21 +11,6 @@
   /* bintik kertas: gelap di atas permukaan terang, terang di atas hijau */
   --grain-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.06%200%200%200%200%200.14%200%200%200%200%200.11%200.13%200%200%200%20-0.0325%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
   --grain-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.96%200%200%200%200%200.94%200%200%200%200%200.88%200.16%200%200%200%20-0.04%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
-
-  /* kain pinstripe halus untuk permukaan hijau */
-  --pinstripe: repeating-linear-gradient(
-    135deg,
-    rgba(242, 238, 229, 0.055) 0 1px,
-    transparent 1px 10px
-  );
-
-  /* tiang barber: krem · hijau · limau */
-  --pole: repeating-linear-gradient(
-    -45deg,
-    #fffdf9 0 4px,
-    #0b3b2e 4px 8px,
-    #d9f06b 8px 12px
-  );
 
   /* bayangan berlapis: tepi atas terang + kontak + jatuh lembut */
   --lift:
@@ -205,76 +190,35 @@ body {
     0 0 0 3px rgba(217, 240, 107, 0.7);
 }
 
-/* ---------- Permukaan hijau: pinstripe + bintik terang ---------- */
+/* ---------- Permukaan hijau: bintik terang ---------- */
 
 .landing .hero {
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
-}
-
-.landing .hero::after,
-.site-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 10px;
-  background: var(--pole);
-  pointer-events: none;
-}
-
-.landing .hero::after {
-  bottom: 0;
+  background-image: var(--grain-light);
 }
 
 .section-manifesto {
   background-color: var(--forest-deep);
-  background-image: var(--grain-light), var(--pinstripe);
+  background-image: var(--grain-light);
 }
 
 .site-footer {
   position: relative;
   background-color: var(--forest-ink);
-  background-image: var(--grain-light), var(--pinstripe);
-}
-
-.site-footer::before {
-  top: 0;
+  background-image: var(--grain-light);
 }
 
 .login-brand {
   position: relative;
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
-}
-
-.login-brand::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 10px;
-  background: var(--pole);
-  pointer-events: none;
+  background-image: var(--grain-light);
 }
 
 .admin-sidebar {
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
+  background-image: var(--grain-light);
   box-shadow:
     inset -1px 0 0 rgba(242, 238, 229, 0.07), 8px 0 28px -14px rgba(6, 26, 20, 0.55);
-}
-
-.admin-sidebar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: var(--pole);
-  pointer-events: none;
 }
 
 .admin-nav-link.is-active {
@@ -308,18 +252,6 @@ body {
   background: var(--bone);
   opacity: 0.2;
   transform: translate(10px, 12px) rotate(2.4deg);
-}
-
-/* tepi atas bergaris tiang barber */
-.pick::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 22px;
-  right: 22px;
-  height: 8px;
-  border-radius: 0 0 6px 6px;
-  background: var(--pole);
 }
 
 .pick-list a {
@@ -458,7 +390,7 @@ body {
 
 .booking-code {
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
+  background-image: var(--grain-light);
   box-shadow:
     inset 0 1px 0 rgba(242, 238, 229, 0.12), 0 3px 0 #04140f;
 }
@@ -506,7 +438,7 @@ body {
 
 .kpi.is-lead {
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
+  background-image: var(--grain-light);
   border-color: #04140f;
   box-shadow: var(--lift-dark);
 }
@@ -675,19 +607,9 @@ body {
   border: 1px solid #04140f;
   border-radius: var(--radius-xl);
   background-color: var(--forest);
-  background-image: var(--grain-light), var(--pinstripe);
+  background-image: var(--grain-light);
   color: var(--bone);
   box-shadow: var(--lift-dark);
-}
-
-.next-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: var(--pole);
 }
 
 .next-label {
@@ -806,14 +728,10 @@ body {
   gap: 10px;
 }
 
-/* Keadaan kosong: kertas bergaris halus */
+/* Keadaan kosong: kertas polos */
 .app-empty {
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(16, 35, 28, 0.035) 0 1px,
-    transparent 1px 9px
-  );
+  background-image: none;
 }
 
 /* ---------- Responsif ---------- */
@@ -851,11 +769,6 @@ body {
 @media (max-width: 700px) {
   .cashier-rail {
     grid-template-columns: 1fr;
-  }
-
-  .landing .hero::after,
-  .site-footer::before {
-    height: 8px;
   }
 }
 
