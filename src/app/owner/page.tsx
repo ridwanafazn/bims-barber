@@ -166,85 +166,89 @@ export default async function OwnerHomePage() {
         ))}
       </section>
 
-      <section className="app-panel" aria-label="Antrean berikutnya">
-        <div className="app-panel-head">
-          <div>
+      <div className="owner-layout">
+        <section className="app-panel" aria-label="Antrean berikutnya">
+          <div className="app-panel-head">
             <div>
-              <h2>Antrean berikutnya</h2>
-              <p>Booking hari ini yang belum selesai.</p>
+              <div>
+                <h2>Antrean berikutnya</h2>
+                <p>Booking hari ini yang belum selesai.</p>
+              </div>
             </div>
+            <Link className="btn btn-ghost btn-sm" href="/cashier">
+              Lihat semua
+            </Link>
           </div>
-          <Link className="btn btn-ghost btn-sm" href="/cashier">
-            Lihat semua
-          </Link>
-        </div>
-        {upcoming.length === 0 ? (
-          <div className="app-empty">
-            <InboxIcon size={26} />
-            <h3>Antrean kosong</h3>
-            <p>Tidak ada booking menunggu untuk hari ini.</p>
-          </div>
-        ) : (
-          <ul className="mini-queue">
-            {upcoming.map((row) => (
-              <li key={row.id}>
-                <strong>{clock(row.startAt)}</strong>
-                <span>
-                  <b>{row.customerName ?? 'Pelanggan'}</b>
-                  {row.serviceName} · {row.barberName}
-                </span>
-                <em className={`status-pill is-${row.status}`}>
-                  {row.status === 'pending' ? 'Menunggu' : 'Terkonfirmasi'}
-                </em>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          {upcoming.length === 0 ? (
+            <div className="app-empty">
+              <InboxIcon size={26} />
+              <h3>Antrean kosong</h3>
+              <p>Tidak ada booking menunggu untuk hari ini.</p>
+            </div>
+          ) : (
+            <ul className="mini-queue">
+              {upcoming.map((row) => (
+                <li key={row.id}>
+                  <strong>{clock(row.startAt)}</strong>
+                  <span>
+                    <b>{row.customerName ?? 'Pelanggan'}</b>
+                    {row.serviceName} · {row.barberName}
+                  </span>
+                  <em className={`status-pill is-${row.status}`}>
+                    {row.status === 'pending' ? 'Menunggu' : 'Terkonfirmasi'}
+                  </em>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <h2 className="section-label">Kelola toko</h2>
-      <section className="quick-grid" aria-label="Aksi cepat">
-        <Link className="quick-card" href="/owner/catalog">
-          <ScissorsIcon size={20} />
-          <div>
-            <strong>Katalog</strong>
-            <span>Harga, durasi, layanan, barber.</span>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-        <Link className="quick-card" href="/owner/blocks">
-          <CalendarIcon size={20} />
-          <div>
-            <strong>Jadwal</strong>
-            <span>Blokir istirahat, acara, atau libur.</span>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-        <Link className="quick-card" href="/owner/reports">
-          <ActivityIcon size={20} />
-          <div>
-            <strong>Rekap</strong>
-            <span>Harian, mingguan, bulanan, tutup kas.</span>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-        <Link className="quick-card" href="/owner/users">
-          <UserIcon size={20} />
-          <div>
-            <strong>Tim</strong>
-            <span>Buat akun kasir & barber, reset password.</span>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-        <Link className="quick-card" href="/security">
-          <ShieldIcon size={20} />
-          <div>
-            <strong>Keamanan</strong>
-            <span>Password akun.</span>
-          </div>
-          <ArrowUpRight size={16} />
-        </Link>
-      </section>
+        <div className="owner-rail">
+          <h2 className="section-label">Kelola toko</h2>
+          <section className="quick-grid" aria-label="Aksi cepat">
+            <Link className="quick-card" href="/owner/catalog">
+              <ScissorsIcon size={20} />
+              <div>
+                <strong>Katalog</strong>
+                <span>Harga, durasi, layanan, barber.</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link className="quick-card" href="/owner/blocks">
+              <CalendarIcon size={20} />
+              <div>
+                <strong>Jadwal</strong>
+                <span>Blokir istirahat, acara, atau libur.</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link className="quick-card" href="/owner/reports">
+              <ActivityIcon size={20} />
+              <div>
+                <strong>Rekap</strong>
+                <span>Harian, mingguan, bulanan, tutup kas.</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link className="quick-card" href="/owner/users">
+              <UserIcon size={20} />
+              <div>
+                <strong>Tim</strong>
+                <span>Buat akun kasir & barber, reset password.</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link className="quick-card" href="/security">
+              <ShieldIcon size={20} />
+              <div>
+                <strong>Keamanan</strong>
+                <span>Password akun.</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+          </section>
+        </div>
+      </div>
     </>
   );
 }

@@ -5,6 +5,7 @@ import './globals.css';
 import './fase3.css';
 import './fase4.css';
 import './panel.css';
+import './depth.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(

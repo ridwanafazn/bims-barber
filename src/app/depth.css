@@ -1,0 +1,891 @@
+/* ------------------------------------------------------------------ */
+/* Kedalaman & tekstur — "kertas, tinta, tiang barber"                  */
+/*                                                                      */
+/* Aturan: tanpa gradasi lembut dan tanpa kilap. Kedalaman datang dari  */
+/* bayangan berlapis, tepi keras (seperti tombol fisik), dan tekstur    */
+/* kertas halus. Motif relevan: garis tiang barber dan kain pinstripe.  */
+/* Dimuat paling akhir; menimpa gaya datar di globals/panel.            */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* bintik kertas: gelap di atas permukaan terang, terang di atas hijau */
+  --grain-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.06%200%200%200%200%200.14%200%200%200%200%200.11%200.13%200%200%200%20-0.0325%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.96%200%200%200%200%200.94%200%200%200%200%200.88%200.16%200%200%200%20-0.04%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+
+  /* kain pinstripe halus untuk permukaan hijau */
+  --pinstripe: repeating-linear-gradient(
+    135deg,
+    rgba(242, 238, 229, 0.055) 0 1px,
+    transparent 1px 10px
+  );
+
+  /* tiang barber: krem · hijau · limau */
+  --pole: repeating-linear-gradient(
+    -45deg,
+    #fffdf9 0 4px,
+    #0b3b2e 4px 8px,
+    #d9f06b 8px 12px
+  );
+
+  /* bayangan berlapis: tepi atas terang + kontak + jatuh lembut */
+  --lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(16, 35, 28, 0.08),
+    0 14px 26px -18px rgba(16, 35, 28, 0.36);
+  --lift-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(16, 35, 28, 0.1),
+    0 20px 34px -18px rgba(16, 35, 28, 0.42);
+  --lift-dark:
+    inset 0 1px 0 rgba(242, 238, 229, 0.1), 0 3px 0 #04140f,
+    0 18px 28px -16px rgba(6, 26, 20, 0.6);
+  --sunk:
+    inset 0 1.5px 2px rgba(16, 35, 28, 0.1), inset 0 0 0 1px rgba(16, 35, 28, 0.02);
+  --lime-edge: #9db43b;
+}
+
+/* ---------- Kertas: latar halaman ---------- */
+
+body {
+  background-color: var(--bone);
+  background-image: var(--grain-dark);
+}
+
+.admin-shell,
+.booking-page,
+.account-page,
+.login-page,
+.login-panel,
+.section-steps,
+.section-visit {
+  background: transparent;
+}
+
+/* Permukaan "kertas" yang terangkat */
+.app-panel,
+.booking-card,
+.pick,
+.kpi:not(.is-lead),
+.quick-card,
+.stat-card,
+.staff-card,
+.catalog-card,
+.block-row,
+.report-metric,
+.mini-queue li,
+.datebar-group,
+.login-card {
+  box-shadow: var(--lift);
+}
+
+.app-panel,
+.booking-card,
+.login-card {
+  background-color: var(--paper);
+  background-image: var(--grain-dark);
+}
+
+.kpi:not(.is-lead),
+.quick-card,
+.staff-card,
+.catalog-card,
+.block-row,
+.report-metric {
+  background-color: var(--white);
+}
+
+.quick-card:hover,
+.staff-card:hover,
+.catalog-card:hover {
+  box-shadow: var(--lift-hover);
+}
+
+/* ---------- Tombol: tepi keras seperti tombol fisik ---------- */
+
+.btn {
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.12s var(--ease),
+    box-shadow 0.12s var(--ease);
+}
+
+.btn-primary {
+  border-color: var(--lime-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--lime-edge),
+    0 14px 18px -10px rgba(6, 26, 20, 0.45);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 0 var(--lime-edge),
+    0 18px 22px -10px rgba(6, 26, 20, 0.5);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 var(--lime-edge),
+    0 4px 8px -4px rgba(6, 26, 20, 0.4);
+}
+
+.btn-dark {
+  box-shadow:
+    inset 0 1px 0 rgba(242, 238, 229, 0.14), 0 3px 0 #04140f,
+    0 14px 18px -10px rgba(6, 26, 20, 0.5);
+}
+
+.btn-dark:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-dark:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #04140f;
+}
+
+.btn-ghost {
+  box-shadow: 0 2px 0 color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.btn-sm.btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 var(--lime-edge),
+    0 10px 14px -8px rgba(6, 26, 20, 0.4);
+}
+
+/* ---------- Isian: terbenam, fokus berhalo limau ---------- */
+
+.booking-field select,
+.booking-field input,
+.booking-field textarea,
+.login-form input,
+.app-form-grid input,
+.app-form-grid select,
+.app-form-grid textarea,
+.walkin-grid input,
+.walkin-grid select,
+.search-form input,
+.payment-form input,
+.payment-form select,
+.date-nav-form input {
+  background-color: #fffefb;
+  box-shadow: var(--sunk);
+  transition:
+    border-color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+
+.booking-field select:focus,
+.booking-field input:focus,
+.booking-field textarea:focus,
+.login-form input:focus,
+.app-form-grid input:focus,
+.app-form-grid select:focus,
+.app-form-grid textarea:focus,
+.walkin-grid input:focus,
+.walkin-grid select:focus,
+.search-form input:focus,
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: var(--forest);
+  outline: none;
+  box-shadow:
+    var(--sunk),
+    0 0 0 3px rgba(217, 240, 107, 0.7);
+}
+
+/* ---------- Permukaan hijau: pinstripe + bintik terang ---------- */
+
+.landing .hero {
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+}
+
+.landing .hero::after,
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--pole);
+  pointer-events: none;
+}
+
+.landing .hero::after {
+  bottom: 0;
+}
+
+.section-manifesto {
+  background-color: var(--forest-deep);
+  background-image: var(--grain-light), var(--pinstripe);
+}
+
+.site-footer {
+  position: relative;
+  background-color: var(--forest-ink);
+  background-image: var(--grain-light), var(--pinstripe);
+}
+
+.site-footer::before {
+  top: 0;
+}
+
+.login-brand {
+  position: relative;
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+}
+
+.login-brand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--pole);
+  pointer-events: none;
+}
+
+.admin-sidebar {
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+  box-shadow:
+    inset -1px 0 0 rgba(242, 238, 229, 0.07), 8px 0 28px -14px rgba(6, 26, 20, 0.55);
+}
+
+.admin-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--pole);
+  pointer-events: none;
+}
+
+.admin-nav-link.is-active {
+  background: rgba(217, 240, 107, 0.12);
+  box-shadow: inset 3px 0 0 var(--lime);
+}
+
+/* ---------- Landing: tata letak lebih berlapis ---------- */
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+}
+
+.pick {
+  position: relative;
+  padding-top: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(6, 26, 20, 0.2),
+    0 36px 60px -26px rgba(2, 12, 9, 0.7);
+}
+
+/* lembar kertas di belakang kartu */
+.pick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bone);
+  opacity: 0.2;
+  transform: translate(10px, 12px) rotate(2.4deg);
+}
+
+/* tepi atas bergaris tiang barber */
+.pick::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 8px;
+  border-radius: 0 0 6px 6px;
+  background: var(--pole);
+}
+
+.pick-list a {
+  box-shadow:
+    inset 0 1px 0 #fff, 0 2px 0 var(--line), 0 8px 12px -10px rgba(16, 35, 28, 0.3);
+}
+
+.pick-list a:hover {
+  box-shadow:
+    inset 0 1px 0 #fff, 0 3px 0 var(--forest), 0 14px 16px -10px rgba(16, 35, 28, 0.35);
+}
+
+.pick-list a:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--forest);
+}
+
+/* Langkah: kartu bernomor, tersambung garis titik */
+.steps {
+  display: grid;
+  gap: 16px;
+  border-top: 0;
+}
+
+.steps li {
+  position: relative;
+  grid-template-columns: 56px 1fr;
+  align-items: start;
+  padding: 22px 26px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background-color: var(--paper);
+  background-image: var(--grain-dark);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.steps li:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lift-hover);
+}
+
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 43px;
+  bottom: -17px;
+  height: 18px;
+  border-left: 2px dotted var(--line-strong);
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 0.95rem;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 238, 229, 0.18), 0 3px 0 #04140f;
+}
+
+/* Peta: bingkai foto cetak */
+.static-map {
+  border: 8px solid var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 0 0 1px var(--line), 0 2px 4px rgba(16, 35, 28, 0.1),
+    0 28px 40px -24px rgba(16, 35, 28, 0.5);
+}
+
+/* Navbar & header: bibir bawah tebal */
+.float-pill {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 0 rgba(16, 35, 28, 0.12),
+    0 18px 34px -14px rgba(6, 26, 20, 0.42);
+}
+
+.site-header,
+.pub-header {
+  box-shadow:
+    inset 0 -1px 0 var(--line), 0 12px 20px -20px rgba(16, 35, 28, 0.5);
+}
+
+/* ---------- Booking & login ---------- */
+
+.booking-steps {
+  border-top: 0;
+}
+
+.booking-steps li {
+  align-items: start;
+}
+
+.booking-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 0.72rem;
+  box-shadow: 0 2px 0 #04140f;
+}
+
+.slot {
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--line);
+}
+
+.slot:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 var(--forest);
+}
+
+.slot:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.slot.is-selected {
+  box-shadow: 0 3px 0 #04140f;
+}
+
+.slot.is-unavailable,
+.slot.is-full {
+  box-shadow: none;
+}
+
+.booking-code {
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 238, 229, 0.12), 0 3px 0 #04140f;
+}
+
+.login-card {
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+}
+
+.login-icon {
+  box-shadow: inset 0 0 0 1px rgba(23, 107, 82, 0.2), 0 2px 0 rgba(23, 107, 82, 0.2);
+}
+
+/* ---------- Panel staf ---------- */
+
+.app-content {
+  max-width: 1260px;
+  margin-inline: auto;
+}
+
+/* judul halaman dengan garis aksen */
+.app-page-head {
+  position: relative;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-page-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--forest);
+}
+
+/* KPI: kartu utama hijau bertekstur dengan tanda logo */
+.kpi {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi.is-lead {
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+  border-color: #04140f;
+  box-shadow: var(--lift-dark);
+}
+
+.kpi.is-lead::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  bottom: -16px;
+  width: 96px;
+  height: 96px;
+  background: url('/brand/mark-white.png') center / contain no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.kpi:not(.is-lead)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 34px;
+  height: 4px;
+  border-radius: 0 0 3px 3px;
+  background: var(--line-strong);
+}
+
+/* Antrean: tiket bergaris sobekan */
+.booking-row {
+  position: relative;
+  box-shadow: inset 4px 0 0 var(--edge, var(--line-strong)), var(--lift);
+  transition:
+    transform 0.14s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.booking-row:hover {
+  box-shadow:
+    inset 4px 0 0 var(--edge, var(--line-strong)), var(--lift-hover);
+}
+
+.booking-row-time {
+  padding-right: 14px;
+  border-right: 2px dashed var(--line-strong);
+}
+
+.booking-row:not(.booking-row-account)::before,
+.booking-row:not(.booking-row-account)::after {
+  content: '';
+  position: absolute;
+  left: 90px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--notch, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+
+.booking-row:not(.booking-row-account)::before {
+  top: -8px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.booking-row:not(.booking-row-account)::after {
+  bottom: -8px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.agenda .booking-row,
+.cashier-layout .booking-row.is-completed,
+.cashier-layout .booking-row.is-cancelled,
+.cashier-layout .booking-row.is-no_show {
+  --notch: var(--paper);
+}
+
+.agenda .booking-row {
+  --notch: var(--bone);
+}
+
+/* status & aksi: tepi tebal */
+.status-action {
+  box-shadow: 0 2px 0 rgba(16, 35, 28, 0.14);
+}
+
+.status-action.is-confirm,
+.status-action.is-done {
+  box-shadow:
+    inset 0 1px 0 rgba(242, 238, 229, 0.16), 0 3px 0 #04140f;
+}
+
+.status-action.is-pay {
+  border-color: var(--lime-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--lime-edge);
+}
+
+.status-action:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.status-pill {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* Navigasi tanggal */
+.datebar-today {
+  border: 1px solid var(--lime-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--lime-edge);
+}
+
+.datebar-today:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Kepala panel antrean: judul di atas, pencarian selebar panel */
+.cashier-layout .app-panel-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.cashier-layout .search-inline {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  max-width: none;
+  justify-content: stretch;
+}
+
+.cashier-layout .search-inline input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Kolom samping kasir */
+.cashier-layout,
+.owner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 328px;
+  gap: 22px;
+  align-items: start;
+}
+
+.cashier-layout > .app-panel,
+.owner-layout > .app-panel {
+  margin-bottom: 0;
+}
+
+.cashier-rail,
+.owner-rail {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.next-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 4px;
+  padding: 26px 22px 20px;
+  border: 1px solid #04140f;
+  border-radius: var(--radius-xl);
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--pinstripe);
+  color: var(--bone);
+  box-shadow: var(--lift-dark);
+}
+
+.next-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--pole);
+}
+
+.next-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.next-time {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-name {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.next-meta {
+  font-size: 0.88rem;
+  color: rgba(242, 238, 229, 0.75);
+}
+
+.next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.next-card .status-pill {
+  background: rgba(242, 238, 229, 0.12);
+  color: var(--bone);
+}
+
+.next-empty {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: rgba(242, 238, 229, 0.8);
+}
+
+.rail-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background-color: var(--white);
+  background-image: var(--grain-dark);
+  box-shadow: var(--lift);
+}
+
+.rail-card h2 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.rail-list {
+  display: grid;
+  margin: 0;
+}
+
+.rail-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 0.9rem;
+}
+
+.rail-list dt {
+  color: var(--muted);
+}
+
+.rail-list dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-warn {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.86rem;
+}
+
+.rail-warn ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.rail-ok {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--green);
+}
+
+.owner-rail .section-label {
+  margin-top: 0;
+}
+
+.owner-rail .quick-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* Keadaan kosong: kertas bergaris halus */
+.app-empty {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(16, 35, 28, 0.035) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 1180px) {
+  .cashier-layout,
+  .owner-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cashier-rail {
+    position: static;
+    order: -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .owner-rail {
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .booking-row:not(.booking-row-account)::before,
+  .booking-row:not(.booking-row-account)::after {
+    display: none;
+  }
+
+  .booking-row-time {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .cashier-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .landing .hero::after,
+  .site-footer::before {
+    height: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .next-time {
+    font-size: 2.6rem;
+  }
+}
+
+/* ---------- Cetak: bersih, tanpa tekstur ---------- */
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-panel,
+  .kpi,
+  .report-metric,
+  .rail-card {
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .slot,
+  .status-action,
+  .steps li {
+    transition: none;
+  }
+}

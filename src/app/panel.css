@@ -196,26 +196,26 @@
   gap: 16px;
   padding: 16px 18px 16px 20px;
   border-radius: var(--radius-xl);
-  box-shadow: inset 4px 0 0 var(--line-strong);
+  --edge: var(--line-strong);
   transition: border-color 0.16s var(--ease);
 }
 
 .booking-row.is-pending {
-  box-shadow: inset 4px 0 0 #d99a2b;
+  --edge: #d99a2b;
 }
 
 .booking-row.is-confirmed {
-  box-shadow: inset 4px 0 0 var(--green);
+  --edge: var(--green);
 }
 
 .booking-row.is-completed {
-  box-shadow: inset 4px 0 0 var(--forest);
+  --edge: var(--forest);
   background: var(--paper);
 }
 
 .booking-row.is-cancelled,
 .booking-row.is-no_show {
-  box-shadow: inset 4px 0 0 var(--red);
+  --edge: var(--red);
   background: var(--paper);
 }
 

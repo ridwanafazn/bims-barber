@@ -30,10 +30,10 @@ Berpindah menu menampilkan kerangka (`loading.tsx`); galat halaman menampilkan t
 
 | Halaman staf | Isi |
 |---|---|
-| `/cashier` | KPI hari ini, antrean, cari, aksi status & bayar |
+| `/cashier` | KPI hari ini, antrean (kiri); giliran berikutnya + kas tanggal itu (kanan); cari, aksi status & bayar |
 | `/cashier/new` | Tambah walk-in |
 | `/cashier/reports` | Rekap harian, tutup kas, Export CSV, cetak |
-| `/owner` | KPI toko, antrean berikutnya, pintasan kelola |
+| `/owner` | KPI toko, antrean berikutnya (kiri); pintasan kelola (kanan) |
 | `/owner/reports` | Rekap harian / mingguan / bulanan |
 | `/barber` | Jadwal 7 hari, tandai selesai |
 
