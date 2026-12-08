@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
 import { getDb } from '@/db/client';
 import {
   adminUsers,
@@ -118,7 +119,8 @@ export type CustomerSession = {
 
 export type AppSession = StaffSession | CustomerSession;
 
-export async function getStaffSession(): Promise<StaffSession | null> {
+// cache(): layout dan page memanggil ini bersamaan; cukup satu query per request.
+export const getStaffSession = cache(async (): Promise<StaffSession | null> => {
   const payload = await readSession();
   if (!payload || payload.kind !== 'staff') return null;
 
@@ -134,9 +136,9 @@ export async function getStaffSession(): Promise<StaffSession | null> {
   if (!role) return null;
 
   return { kind: 'staff', user, role };
-}
+});
 
-export async function getCustomerSession(): Promise<CustomerSession | null> {
+export const getCustomerSession = cache(async (): Promise<CustomerSession | null> => {
   const payload = await readSession();
   if (!payload || payload.kind !== 'customer') return null;
 
@@ -149,7 +151,7 @@ export async function getCustomerSession(): Promise<CustomerSession | null> {
 
   if (!customer || customer.status !== 'active') return null;
   return { kind: 'customer', customer };
-}
+});
 
 export async function getAppSession(): Promise<AppSession | null> {
   const payload = await readSession();

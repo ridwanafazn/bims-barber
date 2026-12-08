@@ -626,3 +626,135 @@
 .block-row p {
   font-size: 0.8rem;
 }
+
+/* ---------- Rasa & umpan balik interaksi ---------- */
+
+/* Halaman panel masuk dengan lembut, bukan muncul mendadak */
+/* fill-mode backwards: tidak menyisakan transform yang merusak toast position:fixed */
+.app-content > * {
+  animation: fade-rise 0.28s var(--ease) backwards;
+}
+
+.app-content > *:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.app-content > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.app-content > *:nth-child(n + 4) {
+  animation-delay: 0.12s;
+}
+
+/* Kerangka pemuatan */
+.skeleton-page {
+  display: grid;
+  gap: 14px;
+}
+
+.skeleton {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    100deg,
+    var(--line) 30%,
+    var(--paper) 50%,
+    var(--line) 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+.sk-kicker {
+  width: 70px;
+  height: 12px;
+}
+
+.sk-title {
+  width: min(320px, 70%);
+  height: 38px;
+}
+
+.sk-line {
+  width: min(420px, 90%);
+  height: 14px;
+}
+
+.sk-kpi {
+  height: 108px;
+}
+
+.sk-row {
+  height: 84px;
+  margin-bottom: 10px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* Fokus keyboard yang jelas di semua kontrol */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role='button']:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.admin-sidebar a:focus-visible,
+.admin-sidebar button:focus-visible {
+  outline-color: var(--lime);
+}
+
+/* Tekan terasa: kartu & tombol menyusut sedikit */
+.quick-card:active,
+.kpi:active,
+.booking-row:active,
+.datebar-step:active,
+.report-tab:active {
+  transform: scale(0.985);
+}
+
+.quick-card,
+.booking-row,
+.report-tab,
+.datebar-step {
+  transition:
+    transform 0.14s var(--ease),
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.booking-row:hover {
+  border-color: var(--line-strong);
+}
+
+.quick-card:hover {
+  box-shadow: 0 10px 24px rgba(11, 59, 46, 0.08);
+}
+
+/* Tombol yang sedang menyimpan tidak bisa ditekan dua kali */
+.btn:disabled,
+.status-action:disabled {
+  cursor: progress;
+}
+
+/* Gulir halus untuk tautan jangkar, tanpa memaksa pengguna gerak-kurang */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content > *,
+  .skeleton {
+    animation: none;
+  }
+}
