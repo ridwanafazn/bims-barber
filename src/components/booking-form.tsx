@@ -62,11 +62,7 @@ function rupiah(value: number): string {
 function priceLabel(service: Service | undefined, slot?: Slot): string {
   if (!service) return '—';
   const value = slot
-    ? effectivePrice(
-        service,
-        slot.localDate,
-        timeStringToMinutes(slot.label),
-      )
+    ? effectivePrice(service, slot.localDate, timeStringToMinutes(slot.label))
     : service.price;
   return value > 0 ? rupiah(value) : 'Dikonfirmasi saat booking';
 }
@@ -117,7 +113,8 @@ export function BookingForm() {
           return;
         }
         setCatalog(data);
-        if (data.services.length === 1) setServiceId(data.services[0].externalId);
+        if (data.services.length === 1)
+          setServiceId(data.services[0].externalId);
         if (data.barbers.length === 1) setBarberId(data.barbers[0].externalId);
       })
       .catch(() => {
@@ -174,9 +171,7 @@ export function BookingForm() {
   const service = catalog?.services.find(
     (item) => item.externalId === serviceId,
   );
-  const barber = catalog?.barbers.find(
-    (item) => item.externalId === barberId,
-  );
+  const barber = catalog?.barbers.find((item) => item.externalId === barberId);
   const selectedSlot = slots.find((slot) => slot.startAt === time);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -253,8 +248,8 @@ export function BookingForm() {
         </span>
         <h2>Booking masuk.</h2>
         <p>
-          Sampai ketemu di BIMS. Simpan kode ini untuk melihat atau
-          membatalkan booking.
+          Sampai ketemu di BIMS. Simpan kode ini untuk melihat atau membatalkan
+          booking.
         </p>
 
         <div className="booking-code">{result.externalId}</div>
@@ -321,9 +316,7 @@ export function BookingForm() {
         {service ? (
           <p className="booking-hint">
             {priceLabel(service)} · {service.durationMin} menit
-            {promoWindowLabel(service)
-              ? ` · ${promoWindowLabel(service)}`
-              : ''}
+            {promoWindowLabel(service) ? ` · ${promoWindowLabel(service)}` : ''}
           </p>
         ) : null}
       </div>
@@ -404,10 +397,11 @@ export function BookingForm() {
             })}
           </div>
         )}
-        {!slotsLoading && slots.length > 0 && slots.every((slot) => !slot.available) ? (
+        {!slotsLoading &&
+        slots.length > 0 &&
+        slots.every((slot) => !slot.available) ? (
           <p className="booking-hint">
-            Semua jam di tanggal ini sudah lewat atau penuh. Pilih tanggal
-            lain.
+            Semua jam di tanggal ini sudah lewat atau penuh. Pilih tanggal lain.
           </p>
         ) : null}
       </fieldset>
@@ -452,34 +446,40 @@ export function BookingForm() {
         />
       </div>
 
-      <dl className="booking-summary">
-        <div>
-          <dt>Layanan</dt>
-          <dd>{service?.name ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>Barber</dt>
-          <dd>{barber?.name ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>Waktu</dt>
-          <dd>{selectedSlot ? selectedSlot.label : '—'}</dd>
-        </div>
-        <div>
-          <dt>Harga</dt>
-          <dd>{priceLabel(service, selectedSlot)}</dd>
-        </div>
-      </dl>
+      <div className="booking-checkout">
+        <dl className="booking-summary">
+          <div>
+            <dt>Layanan</dt>
+            <dd>{service?.name ?? '—'}</dd>
+          </div>
+          <div>
+            <dt>Barber</dt>
+            <dd>{barber?.name ?? '—'}</dd>
+          </div>
+          <div>
+            <dt>Waktu</dt>
+            <dd>{selectedSlot ? selectedSlot.label : '—'}</dd>
+          </div>
+          <div>
+            <dt>Harga</dt>
+            <dd>{priceLabel(service, selectedSlot)}</dd>
+          </div>
+        </dl>
 
-      {error ? (
-        <p className="booking-error" role="alert">
-          {error}
-        </p>
-      ) : null}
+        {error ? (
+          <p className="booking-error" role="alert">
+            {error}
+          </p>
+        ) : null}
 
-      <button className="btn btn-primary btn-block" type="submit" disabled={loading}>
-        {loading ? 'Memproses…' : 'Konfirmasi booking'}
-      </button>
+        <button
+          className="btn btn-primary btn-block"
+          type="submit"
+          disabled={loading}
+        >
+          {loading ? 'Memproses…' : 'Konfirmasi booking'}
+        </button>
+      </div>
     </form>
   );
 }

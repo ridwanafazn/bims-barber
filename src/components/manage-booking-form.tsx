@@ -45,8 +45,29 @@ function dateTimeLabel(iso: string): string {
   }).format(new Date(iso));
 }
 
-export function ManageBookingForm() {
-  const [code, setCode] = useState('');
+function whenParts(iso: string) {
+  const d = new Date(iso);
+  const f = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', ...o }).format(
+      d,
+    );
+  return {
+    day: f({ day: 'numeric' }),
+    month: f({ month: 'short' }),
+    weekday: f({ weekday: 'long' }),
+    time: f({ hour: '2-digit', minute: '2-digit', hour12: false }).replace(
+      ':',
+      '.',
+    ),
+  };
+}
+
+export function ManageBookingForm({
+  initialCode = '',
+}: {
+  initialCode?: string;
+}) {
+  const [code, setCode] = useState(initialCode.toUpperCase());
   const [phone, setPhone] = useState('');
   const [booking, setBooking] = useState<Booking | null>(null);
   const [loading, setLoading] = useState(false);
@@ -71,9 +92,7 @@ export function ManageBookingForm() {
       const response = await fetch(
         `/api/booking/availability?service=${encodeURIComponent(
           booking.serviceExternalId,
-        )}&barber=${encodeURIComponent(
-          booking.barberExternalId,
-        )}&date=${day}`,
+        )}&barber=${encodeURIComponent(booking.barberExternalId)}&date=${day}`,
         { cache: 'no-store' },
       );
       const data = (await response.json()) as {
@@ -187,16 +206,12 @@ export function ManageBookingForm() {
     const canCancel =
       (booking.status === 'pending' || booking.status === 'confirmed') &&
       new Date(booking.startAt).getTime() - CHANGE_CUTOFF_MS > Date.now();
+    const when = whenParts(booking.startAt);
 
     return (
       <div className="booking-card">
         <div className="booking-manage-head">
-          <div>
-            <span className={`booking-status is-${booking.status}`}>
-              {STATUS_LABEL[booking.status] ?? booking.status}
-            </span>
-            <h2>{booking.externalId}</h2>
-          </div>
+          <h2>Detail booking</h2>
           <button
             className="btn btn-ghost btn-sm"
             type="button"
@@ -211,32 +226,42 @@ export function ManageBookingForm() {
           </button>
         </div>
 
-        <dl className="booking-summary">
-          <div>
-            <dt>Layanan</dt>
-            <dd>{booking.serviceName}</dd>
+        <article className="acc-ticket">
+          <div className="acc-ticket-stub">
+            <span className="acc-ticket-day">{when.day}</span>
+            <span className="acc-ticket-month">{when.month}</span>
+            <span className="acc-ticket-time">{when.time}</span>
           </div>
-          <div>
-            <dt>Barber</dt>
-            <dd>{booking.barberName}</dd>
+          <div className="acc-ticket-body">
+            <strong>{booking.serviceName}</strong>
+            <span>
+              {when.weekday} · Barber {booking.barberName}
+            </span>
+            <code>{booking.externalId}</code>
           </div>
-          <div>
-            <dt>Waktu</dt>
-            <dd>{dateTimeLabel(booking.startAt)}</dd>
+          <div className="acc-ticket-side">
+            <span className={`status-pill is-${booking.status}`}>
+              {STATUS_LABEL[booking.status] ?? booking.status}
+            </span>
           </div>
-          {booking.customerName ? (
-            <div>
-              <dt>Nama</dt>
-              <dd>{booking.customerName}</dd>
-            </div>
-          ) : null}
-          {booking.note ? (
-            <div>
-              <dt>Catatan</dt>
-              <dd>{booking.note}</dd>
-            </div>
-          ) : null}
-        </dl>
+        </article>
+
+        {booking.customerName || booking.note ? (
+          <dl className="booking-summary">
+            {booking.customerName ? (
+              <div>
+                <dt>Nama</dt>
+                <dd>{booking.customerName}</dd>
+              </div>
+            ) : null}
+            {booking.note ? (
+              <div>
+                <dt>Catatan</dt>
+                <dd>{booking.note}</dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
 
         {error ? (
           <p className="booking-error" role="alert">
@@ -319,8 +344,8 @@ export function ManageBookingForm() {
           </>
         ) : (
           <p className="booking-hint">
-            Perubahan hanya bisa sampai 1 jam sebelum jadwal. Hubungi kasir
-            BIMS kalau perlu bantuan.
+            Perubahan hanya bisa sampai 1 jam sebelum jadwal. Hubungi kasir BIMS
+            kalau perlu bantuan.
           </p>
         )}
       </div>
@@ -359,7 +384,11 @@ export function ManageBookingForm() {
         </p>
       ) : null}
 
-      <button className="btn btn-primary btn-block" type="submit" disabled={loading}>
+      <button
+        className="btn btn-primary btn-block"
+        type="submit"
+        disabled={loading}
+      >
         {loading ? 'Mencari…' : 'Cari booking'}
       </button>
     </form>

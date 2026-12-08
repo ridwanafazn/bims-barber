@@ -6,10 +6,17 @@ import { ManageBookingForm } from '@/components/manage-booking-form';
 
 export const metadata: Metadata = {
   title: 'Kelola booking',
-  description: 'Lihat atau batalkan booking BIMS dengan kode dan nomor WhatsApp.',
+  description:
+    'Lihat atau batalkan booking BIMS dengan kode dan nomor WhatsApp.',
 };
 
-export default function ManageBookingPage() {
+export default async function ManageBookingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string | string[] }>;
+}) {
+  const { code } = await searchParams;
+  const initialCode = typeof code === 'string' ? code.slice(0, 40) : '';
   return (
     <div className="booking-page">
       <a className="skip-link" href="#manage-main">
@@ -22,8 +29,8 @@ export default function ManageBookingPage() {
         <section className="booking-intro">
           <h1>Kelola booking.</h1>
           <p>
-            Masukkan kode booking dan nomor WhatsApp yang dipakai saat
-            booking. Tidak perlu akun.
+            Masukkan kode booking dan nomor WhatsApp yang dipakai saat booking.
+            Tidak perlu akun.
           </p>
 
           <div className="booking-help">
@@ -35,7 +42,7 @@ export default function ManageBookingPage() {
           </div>
         </section>
 
-        <ManageBookingForm />
+        <ManageBookingForm initialCode={initialCode} />
       </main>
 
       <footer className="site-footer">
@@ -51,7 +58,9 @@ export default function ManageBookingPage() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 BIMS · Kasomalang, Subang Selatan</span>
-          <span className="footer-note">Butuh bantuan? Hubungi admin BIMS.</span>
+          <span className="footer-note">
+            Butuh bantuan? Hubungi admin BIMS.
+          </span>
         </div>
       </footer>
     </div>

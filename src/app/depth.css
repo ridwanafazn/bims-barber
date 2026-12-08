@@ -1393,6 +1393,72 @@ h3 {
   font-size: clamp(3.2rem, 6.4vw, 5.2rem);
 }
 
+/* ---------- C2: ringkasan + tombol konfirmasi menempel di bawah layar ---------- */
+
+.booking-checkout {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  margin: 0 calc(clamp(20px, 3vw, 28px) * -1) calc(clamp(20px, 3vw, 28px) * -1);
+  padding: 12px clamp(20px, 3vw, 28px) clamp(16px, 2.4vw, 22px);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background-color: var(--paper);
+  box-shadow: 0 -10px 18px -14px rgba(16, 35, 28, 0.45);
+}
+
+.booking-checkout .booking-summary {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+.booking-checkout .booking-summary div {
+  padding: 5px 0;
+  font-size: 0.76rem;
+}
+
+.booking-checkout .booking-summary div:nth-last-child(2) {
+  border-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .booking-checkout {
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .booking-checkout .booking-summary div {
+    flex-direction: column;
+    gap: 0;
+    padding: 3px 0;
+    border-bottom: 0;
+  }
+
+  .booking-checkout .booking-summary dd {
+    text-align: left;
+    font-size: 0.8rem;
+  }
+
+  /* Layanan dan barber sudah terlihat di isian di atas: sisakan Waktu + Harga */
+  .booking-checkout .booking-summary div:nth-child(-n + 2) {
+    display: none;
+  }
+}
+
+/* C3: hasil kelola booking memakai tiket yang sama dengan akun */
+.booking-card .acc-ticket {
+  box-shadow: none;
+}
+
+.booking-manage-head h2 {
+  font-size: 1.6rem;
+}
+
 /* ---------- Cetak / PDF: compact, A4 ---------- */
 /* Satu blok untuk semua halaman staf. Target: rekap harian 1 halaman A4,  */
 /* mingguan dan bulanan paling banyak 2. Tanpa tekstur, bayangan, formulir. */
