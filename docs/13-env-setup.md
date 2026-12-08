@@ -232,3 +232,17 @@ npm run cleanup:test
 - [ ] Domain BIMS
 - [ ] 10 booking nyata
 - [x] `AGENT_MODE=live`
+
+---
+
+## Hosting & repositori (8 Des 2026)
+
+| Item | Nilai |
+|---|---|
+| Repo kode | https://github.com/ridwanafazn/bims-barber (publik; lihat [ADR-025](./09-decisions.md)) |
+| Production | https://bims-front-desk.vercel.app (proyek Vercel `bims-front-desk`) |
+| Wilayah fungsi | `sin1` (Singapura), dekat Neon `ap-southeast-1` — diatur di `vercel.json`, lihat [ADR-024](./09-decisions.md) |
+| Deploy | `npx vercel deploy --prod` dari folder proyek |
+| Rahasia | Hanya di Vercel Environment Variables dan `.env.local` (di-ignore git). Jangan taruh token/password di repo atau docs |
+
+Setelah mengubah wilayah database, sesuaikan `regions` di `vercel.json`.

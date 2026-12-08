@@ -247,3 +247,26 @@ Teknis: statis/ISR, `<LocalBusiness>` + `<BarberShop>` schema, OG image, LCP < 2
 | D-02 | Seberapa banyak Sunda boleh dipakai? | Konsistensi |
 | D-03 | Auto-confirm booking atau tetap Pending? | Copy konfirmasi |
 | D-04 | Nama produk publik: "BIMS Front Desk" atau nama lain? | Brand |
+
+---
+
+## 11. Panel staf & identitas visual (8 Des 2026)
+
+Keputusan lengkap: [ADR-023](./09-decisions.md) (pola panel) dan [ADR-025](./09-decisions.md) (logo).
+
+**Susunan halaman panel** (owner, kasir, barber): penanda peran → judul → keterangan → navigasi tanggal (bila ada) → baris KPI → panel isi.
+
+| Elemen | Aturan |
+|---|---|
+| KPI | 3–4 kartu; kartu pertama hijau gelap berisi angka yang paling perlu ditindak ("Menunggu dilayani", "Berikutnya") |
+| Antrean | Satu kartu per booking: jam besar, nama pelanggan (tautan), layanan · barber, nomor HP (tap untuk telepon), kode booking, catatan berlatar kuning |
+| Status | Garis kiri berwarna: kuning menunggu, hijau terkonfirmasi, hijau tua selesai, merah batal/tidak hadir |
+| Aksi | Satu tombol utama per status (Konfirmasi → Selesai → Bayar); aksi sekunder lebih kecil dan terpisah |
+| Tanggal | `DateNav`: ‹ tanggal › Lihat; tombol hijau "Kembali ke hari ini" hanya muncul bila melihat tanggal lain |
+| Teks | Label status berbahasa Indonesia; teks kecil minimal 0,8 rem; kontras mengikuti token |
+
+**Umpan balik & gerak:** konten panel masuk dengan animasi 0,28 dtk; berpindah menu menampilkan kerangka (`loading.tsx`); kartu dan tombol menyusut sedikit saat ditekan; fokus keyboard memakai garis 2 px; semua animasi mati bila pengguna memilih *reduced motion*.
+
+**Logo:** ikon "SB" + teks BIMS + "Barber and Shop". Putih di atas latar hijau gelap (sidebar, footer, login), hijau di atas latar terang (navbar landing, header publik). Berkas di `public/brand/`; favicon, ikon iOS, dan gambar OG memakai ikon putih di atas hijau logo (`#005e52`). Jangan memiringkan, mewarnai ulang, atau memberi bayangan pada logo.
+
+**Tata letak riwayat pelanggan** (`/account`): kolom kode booking selebar kodenya sendiri (≥170 px) agar tidak menimpa nama layanan; di layar sempit kolom ditumpuk.

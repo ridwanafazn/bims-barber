@@ -25,5 +25,17 @@ Header publik yang sama + tab **Booking saya** (`/account`) dan **Keamanan** (`/
 | Kasir (`/cashier`) | Hari ini, Walk-in, Rekap, Keamanan |
 | Barber (`/barber`) | Jadwal, Keamanan |
 
+Isi tiap halaman panel mengikuti pola di [05 — Design & UX §11](./05-design-ux.md) (KPI, antrean kartu, `DateNav`).
+Berpindah menu menampilkan kerangka (`loading.tsx`); galat halaman menampilkan tombol "Coba lagi" (`error.tsx`).
+
+| Halaman staf | Isi |
+|---|---|
+| `/cashier` | KPI hari ini, antrean, cari, aksi status & bayar |
+| `/cashier/new` | Tambah walk-in |
+| `/cashier/reports` | Rekap harian, tutup kas, Export CSV, cetak |
+| `/owner` | KPI toko, antrean berikutnya, pintasan kelola |
+| `/owner/reports` | Rekap harian / mingguan / bulanan |
+| `/barber` | Jadwal 7 hari, tandai selesai |
+
 Akun staf dibuat owner di `/owner/users`. Owner pertama: username `owner`,
 password dari `ADMIN_PASSWORD` (`.env.local`).

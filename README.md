@@ -11,6 +11,7 @@ Bukan menggantikan kasir yang sudah ada. Booking dan data pelanggan sekarang hid
 | Discovery | Selesai — [docs/01-discovery.md](./docs/01-discovery.md) |
 | Dokumentasi produk & teknis | Living — [Nakhoda](./docs/00-nakhoda.md) |
 | Kode | **Fase 0–4 selesai** dari roadmap 8 fase — [Nakhoda](./docs/00-nakhoda.md) · [Arsitektur](./docs/15-simplified-architecture.md) |
+| Repo | Publik: https://github.com/ridwanafazn/bims-barber |
 | Uji end-to-end | Production live di `https://bims-front-desk.vercel.app`; booking web lulus; WhatsApp test number aktif |
 | Pilot | Belum dijadwalkan |
 
@@ -42,10 +43,10 @@ Model bisnis: **Managed service** — [docs/14-managed-service.md](./docs/14-man
 | `/booking/manage` | Lihat/batalkan booking dengan kode + nomor |
 | `/login` | Login staf & pelanggan (nomor/username + password) |
 | `/register` | Akun pelanggan opsional |
-| `/owner` | Panel owner: ringkasan, katalog, tim |
-| `/cashier` | Panel kasir: booking hari ini, status, pembayaran, export |
+| `/owner` | Panel owner: ringkasan toko, antrean berikutnya, katalog, tim |
+| `/cashier` | Panel kasir: KPI hari ini, antrean, status, pembayaran |
 | `/cashier/new` | Walk-in |
-| `/cashier/reports` | Rekap harian & tutup kas |
+| `/cashier/reports` | Rekap harian, tutup kas, export CSV |
 | `/cashier/customers/[id]` | Riwayat & catatan pelanggan |
 | `/barber` | Panel barber: jadwal sendiri |
 | `/account` | Riwayat booking pelanggan |
@@ -62,6 +63,7 @@ CTA landing sekarang mengarah ke `/booking`. `NEXT_PUBLIC_WHATSAPP_URL` hanya un
 - PostgreSQL (Neon) · Drizzle ORM
 - WhatsApp provider: Meta (sekarang) / Fonnte via adapter
 - Vitest
+- Logo & merek: BIMS "Barber and Shop" (`public/brand/`); gaya panel staf di `src/app/panel.css`
 
 ## Menjalankan
 

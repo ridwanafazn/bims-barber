@@ -418,6 +418,54 @@ Catatan keputusan arsitektur & produk. Satu keputusan, satu entri. Jangan dihapu
 
 ---
 
+## ADR-023 — Pola UI panel staf: KPI, antrean kartu, navigasi tanggal tunggal
+
+**Status:** Accepted · **Tanggal:** 8 Des 2026
+
+**Konteks.** Audit panel di browser menemukan: tombol aksi terlalu kecil, status "Pending" berbahasa campur, tanggal tampil dua kali, navigasi tanggal Kasir dan Rekap berbeda (dengan tombol bulat raksasa di Rekap), dan tidak ada ringkasan angka di atas daftar. Rujukan niche: dashboard barbershop di Dribbble (Taqwah "BARBER – Salon Dashboard", Tim "Barbershop Management Dashboard").
+
+**Keputusan.**
+- Setiap halaman panel: penanda peran kecil → judul → keterangan → (navigasi tanggal) → **baris KPI** → panel isi.
+- KPI memakai `.kpi` (satu kartu utama hijau gelap + kartu lain), bukan chip kecil.
+- Antrean memakai kartu booking dengan **garis status di kiri** dan **satu aksi utama per status** (Konfirmasi → Selesai → Bayar).
+- Navigasi tanggal satu komponen, `DateNav` (`src/components/date-nav.tsx`), dipakai Kasir, Rekap kasir, dan Rekap owner (hari, minggu, atau bulan).
+- Bahasa Indonesia penuh pada label status ("Menunggu", bukan "Pending"); teks kecil minimal 0,8 rem.
+- Gaya panel ada di `src/app/panel.css`, dimuat terakhir.
+
+**Konsekuensi.** Panel konsisten untuk owner, kasir, dan barber. Tombol Export CSV hanya di halaman Rekap. Kartu KPI Kasir menghitung pemasukan dari pembayaran yang tercatat pada tanggal itu.
+
+**Alternatif ditolak.** Tabel padat ala spreadsheet — sulit dibaca di HP kasir.
+
+---
+
+## ADR-024 — Wilayah fungsi `sin1` dan cache sesi per request
+
+**Status:** Accepted · **Tanggal:** 8 Des 2026
+
+**Konteks.** Database Neon ada di `ap-southeast-1` (Singapura), sedangkan fungsi Vercel berjalan di wilayah bawaan (AS). Setiap query menyeberang benua, dan layout serta halaman staf sama-sama memeriksa sesi (dua query identik per request).
+
+**Keputusan.** `vercel.json` memasang `regions: ["sin1"]`. `getStaffSession` dan `getCustomerSession` dibungkus `cache()` React sehingga satu request hanya satu query sesi. Segmen `cashier`, `owner`, `barber`, dan `account` punya `loading.tsx` (kerangka) dan `error.tsx` (coba lagi). Logo di-cache lewat header `/brand/*`.
+
+**Konsekuensi.** Latensi per query turun; berpindah menu terasa instan karena kerangka tampil lebih dulu. Bila database dipindah wilayah, ubah `regions` agar tetap berdekatan.
+
+**Alternatif ditolak.** Memindah database ke AS — pelanggan dan toko ada di Indonesia.
+
+---
+
+## ADR-025 — Identitas visual: logo BIMS "Barber and Shop"; repo publik
+
+**Status:** Accepted · **Tanggal:** 8 Des 2026
+
+**Konteks.** Klien menyerahkan logo resmi (ikon "SB" + teks BIMS + "BARBER AND SHOP"). Sebelumnya aplikasi memakai huruf "B" sementara.
+
+**Keputusan.** Logo dipasang sebagai ikon transparan putih (latar gelap) dan hijau (latar terang) di `public/brand/`, dipakai komponen `Brand` (header, footer, sidebar, login, daftar), favicon (`src/app/icon.png`), ikon iOS (`apple-icon.png`), dan gambar pratinjau tautan (`opengraph-image.png`). Subjudul merek menjadi "Barber and Shop". Berkas sumber logo disimpan di `public/brand/bims-logo-source.jpg`. Repo kode dibuat **publik** di https://github.com/ridwanafazn/bims-barber atas permintaan klien; rahasia tetap di environment Vercel dan `.env*` yang di-ignore.
+
+**Konsekuensi.** Kode dan dokumen terlihat publik: jangan menaruh token, password, atau data pelanggan di repo maupun docs.
+
+**Alternatif ditolak.** Menggambar ulang logo sebagai SVG — berisiko mengubah bentuk merek tanpa persetujuan klien.
+
+---
+
 ## Template ADR baru
 
 ```md
