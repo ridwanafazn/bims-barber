@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { asc } from 'drizzle-orm';
 import { ScissorsIcon, UserIcon } from '@/components/icons';
+import { CatalogTabs } from '@/components/catalog-tabs';
 import { SubmitButton } from '@/components/submit-button';
 import { getDb } from '@/db/client';
 import { barbers, services } from '@/db/schema';
@@ -16,10 +17,10 @@ function rupiah(value: number): string {
 export default async function OwnerCatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; ok?: string }>;
+  searchParams: Promise<{ error?: string; ok?: string; tab?: string }>;
 }) {
   await requireStaff(['owner']);
-  const { error, ok } = await searchParams;
+  const { error, ok, tab } = await searchParams;
   const db = getDb();
 
   const [serviceRows, barberRows] = await Promise.all([
@@ -56,8 +57,11 @@ export default async function OwnerCatalogPage({
         </p>
       ) : null}
 
-      <div className="catalog-split">
-        <div className="catalog-split-grid">
+      <CatalogTabs
+        defaultTab={tab === 'barber' || ok === 'barber' ? 'barber' : 'service'}
+        serviceCount={serviceRows.length}
+        barberCount={barberRows.length}
+        servicePanel={
           <section className="app-panel">
             <div className="app-panel-head">
               <div>
@@ -189,7 +193,8 @@ export default async function OwnerCatalogPage({
               ))}
             </div>
           </section>
-
+        }
+        barberPanel={
           <section className="app-panel">
             <div className="app-panel-head">
               <div>
@@ -270,8 +275,8 @@ export default async function OwnerCatalogPage({
               ))}
             </div>
           </section>
-        </div>
-      </div>
+        }
+      />
     </>
   );
 }

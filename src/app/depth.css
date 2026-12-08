@@ -905,34 +905,75 @@ h3 {
   }
 }
 
-/* ---------- Katalog: Layanan (kiri) dan Barber (kanan) ---------- */
+/* ---------- Katalog: tab Layanan | Barber ---------- */
 
-.catalog-split {
-  container-type: inline-size;
-}
-
-.catalog-split-grid {
+.catalog-tablist {
   display: grid;
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-width: 420px;
+  margin: 0 0 16px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 1px 2px rgba(16, 35, 28, 0.08);
 }
 
-.catalog-split-grid > .app-panel {
+.catalog-tablist button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.catalog-tablist button:hover {
+  color: var(--ink);
+}
+
+.catalog-tablist button[aria-selected='true'] {
+  background: var(--forest);
+  color: var(--bone);
+  box-shadow: 0 2px 0 #04140f;
+}
+
+.catalog-tablist button span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(16, 35, 28, 0.1);
+  font-size: 0.72rem;
+}
+
+.catalog-tablist button[aria-selected='true'] span {
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.catalog-tabs [role='tabpanel'] > .app-panel {
   margin-bottom: 0;
 }
 
-@container (min-width: 720px) {
-  .catalog-split-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
-  }
-}
-
-@container (min-width: 1100px) {
-  .catalog-split-grid {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 22px;
-  }
+/* Panel penuh: kartu disusun beberapa kolom agar tidak menggulung panjang */
+.catalog-tabs .catalog-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  align-items: start;
 }
 
 /* ---------- Panel staf di mobile: laci + hamburger ---------- */
