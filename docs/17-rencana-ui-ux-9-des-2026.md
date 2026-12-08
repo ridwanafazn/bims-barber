@@ -76,4 +76,4 @@ Setiap rilis: `tsc` + `vitest` (134 tes) + `next build` + pemeriksaan visual di 
 
 ## 6. Hal di luar rencana ini
 
-Harga layanan masih Rp 0; "Tim aktif 5" memuat akun uji; ID WABA di `docs/13-env-setup.md` pada repo publik; Poppins/Bebas Neue untuk gambar OG (masih gambar statis dari logo). Tidak dikerjakan di sini.
+Harga layanan masih Rp 0; "Tim aktif 5" memuat akun uji; ID WABA di `docs/13-env-setup.md` pada repo publik (sudah dihapus dari berkas, tetapi masih ada di riwayat git); Poppins/Bebas Neue untuk gambar OG (masih gambar statis dari logo). Tidak dikerjakan di sini.

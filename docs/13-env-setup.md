@@ -21,7 +21,7 @@
 | Env Vercel | DB, WhatsApp test, cron, admin, katalog |
 | `.env.local` | Ditarik dari Vercel |
 | WhatsApp test | Nomor `+1 555-139-0521` · Connected · quality GREEN |
-| WABA | `1680871976953721` · Approved |
+| WABA | ID disimpan di dashboard Meta (tidak dicatat di repo publik) · Approved |
 | Webhook | App + WABA subscribed; verifikasi Meta 200 |
 | Template `reminder_h1` | Dibuat · **PENDING** review Meta; opsional jika Fonnte dipakai |
 
@@ -47,7 +47,7 @@ Saat ini: `database: ok`, `whatsapp: ok`, `cron: ok`, `admin: ok`. `ok: true` se
 | `WA_PROVIDER` | `meta` sekarang; ganti `fonnte` setelah token siap |
 | `WA_ACCESS_TOKEN` | System User permanent (tidak kedaluwarsa) |
 | `WA_PHONE_NUMBER_ID` | `1468775709650980` (test) |
-| `WA_BUSINESS_ACCOUNT_ID` | `1680871976953721` |
+| `WA_BUSINESS_ACCOUNT_ID` | (lihat dashboard Meta; jangan dicatat di repo) |
 | `WA_APP_SECRET` | valid |
 | `WA_VERIFY_TOKEN` | dipakai webhook Meta |
 | `WA_REMINDER_TEMPLATE` | `reminder_h1` (pending approval) |
