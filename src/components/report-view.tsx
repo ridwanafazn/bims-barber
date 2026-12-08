@@ -55,6 +55,21 @@ export function ReportView({
         </div>
       </div>
 
+      <p className="print-meta">
+        BIMS Barber and Shop · Rekap{' '}
+        {report.range.period === 'day'
+          ? 'harian'
+          : report.range.period === 'week'
+            ? 'mingguan'
+            : 'bulanan'}{' '}
+        · {report.range.label} · dicetak{' '}
+        {new Date().toLocaleString('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        })}
+      </p>
+
       {nav}
 
       <section className="report-grid" aria-label="Ringkasan rekap">

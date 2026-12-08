@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Brand } from './brand';
 import { LogOutIcon } from './icons';
-import { SidebarToggle } from './sidebar-toggle';
+import { DrawerClose, SidebarToggle } from './sidebar-toggle';
 import { StaffNav, type StaffNavItem } from './staff-nav';
 import { logoutAction } from '@/app/login/actions';
 import { roleLabel } from '@/server/auth/permissions';
@@ -53,16 +53,20 @@ export async function StaffShell({
   const sidebar = saved === 'open' || saved === 'closed' ? saved : 'auto';
 
   return (
-    <div className="admin-shell" data-sidebar={sidebar}>
+    <div className="admin-shell" data-sidebar={sidebar} data-drawer="closed">
       <aside className="admin-sidebar" id="staff-sidebar">
         <div className="admin-sidebar-top">
           <Brand tone="light" />
+          <DrawerClose />
           <p className="admin-sidebar-note">{roleLabel(role)} · BIMS</p>
         </div>
 
         <StaffNav items={items} />
 
         <div className="admin-sidebar-foot">
+          <Link className="admin-public-link" href="/booking">
+            Booking publik
+          </Link>
           <span className="agent-pill">
             <span className="status-dot is-live" aria-hidden="true" />
             {roleLabel(role)}
@@ -84,6 +88,7 @@ export async function StaffShell({
           </form>
         </div>
       </aside>
+      <div className="admin-scrim" aria-hidden="true" />
 
       <div className="admin-main">
         <header className="admin-topbar">

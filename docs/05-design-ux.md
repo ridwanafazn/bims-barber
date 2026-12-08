@@ -293,7 +293,9 @@ Keputusan: [ADR-026](./09-decisions.md). Berkas: `src/app/depth.css` (dimuat pal
 
 ## 13. Navigasi mobile: hamburger (9 Des 2026)
 
-Di layar ≤ 760 px navbar publik memakai tombol hamburger (`src/components/mobile-menu.tsx`) yang membuka panel tautan di bawah navbar. Dipakai di dua tempat: navbar mengambang beranda (Layanan, Cara booking, Lokasi, Kelola booking; tombol "Booking" tetap terlihat di samping hamburger) dan `SiteHeader` halaman booking, kelola booking, dan akun (Beranda, Booking, Kelola booking, Akun; halaman aktif ditandai). Panel menutup lewat pilih tautan, `Esc`, ketuk di luar, atau pindah halaman. Target sentuh 44 px; animasi mati bila `prefers-reduced-motion`. Panel staf tetap memakai tombol sidebar sendiri.
+Di layar ≤ 760 px navbar publik memakai tombol hamburger (`src/components/mobile-menu.tsx`) yang membuka panel tautan di bawah navbar. Dipakai di dua tempat: navbar mengambang beranda (Cara booking, Lokasi, Kelola booking; tombol "Booking" tetap terlihat di samping hamburger) dan `SiteHeader` halaman booking, kelola booking, dan akun (Beranda, Booking, Kelola booking, Akun; halaman aktif ditandai). Panel menutup lewat pilih tautan, `Esc`, ketuk di luar, atau pindah halaman. Target sentuh 44 px; animasi mati bila `prefers-reduced-motion`. Pada layar ≤ 360 px pil beranda dirapatkan (CTA "Booking" tanpa ikon) agar hamburger tidak terpotong.
+
+**Panel staf (≤ 920 px):** sidebar menjadi laci dari kiri (lebar min(300px, 86vw)) yang dibuka tombol hamburger di topbar lekat; ada scrim, tombol tutup, dan tautan "Lihat situs publik". Di desktop sidebar tetap bisa dilipat (cookie `bims_sidebar`). Katalog owner memakai dua kolom (Layanan kiri, Barber kanan) lewat container query ≥ 940 px lebar konten. Cetak: satu blok `@media print` di akhir `depth.css` (A4, margin 12 mm, teks 9,5 pt, formulir/bayangan/tekstur mati, kepala cetak `.print-meta`); rekap bulanan ±0,5 halaman A4 pada simulasi.
 
 ## 14. Tipografi: Bebas Neue + Poppins (9 Des 2026)
 

@@ -1,6 +1,6 @@
 # 17 — Rencana perbaikan UI/UX (9 Des 2026)
 
-**Status:** Rilis 1 selesai (9 Des 2026). Rilis 2 dan 3 dalam pengerjaan.
+**Status:** Rilis 1 dan 2 selesai (9 Des 2026). Rilis 3 dalam pengerjaan.
 **Sumber:** tinjauan klien atas tampilan lokal setelah pergantian font (screenshot: beranda desktop, klik "Layanan", `/account`, `/owner`, `/owner/catalog`, `/cashier`, panel owner di 390 px, beranda di 360 px).
 **Terkait:** [05 Design & UX](./05-design-ux.md) bagian 12–14, [ADR-026](./09-decisions.md), [ADR-027](./09-decisions.md).
 
@@ -41,10 +41,10 @@ Catatan tafsir: T2 dan T4 diartikan seperti di atas; bila maksud klien berbeda (
 ### Paket B — Katalog, mobile, cetak (± 1 hari)
 | ID | Pekerjaan | Berkas utama | Selesai bila |
 |---|---|---|---|
-| B1 | Katalog dua kolom: Layanan kiri, Barber kanan; formulir ringkas dengan container query (T4) | `owner/catalog/page.tsx`, `panel.css` | Dua kolom di ≥ 1180 px, satu kolom di bawahnya, tanpa overflow |
-| B2 | Panel staf mobile: laci + hamburger di topbar; hapus blok sidebar-menggulung di ≤ 920 px (T6) | `staff-shell.tsx`, `sidebar-toggle.tsx`, `globals.css` | Di 390 px: topbar + hamburger; laci memuat nav, pengguna, keluar |
-| B3 | Beranda di ≤ 400 px: hamburger tidak terpotong (CTA diperpendek jadi "Booking", gap dan padding dirapatkan) (T6) | `landing-header.tsx`, `globals.css` | Pil muat di 320/360/390 px |
-| B4 | Stylesheet cetak compact untuk Rekap kasir dan owner, dan antrean kasir (T5) | `fase4.css`, `depth.css` (gabung jadi satu blok), `report-view.tsx` | Rekap harian 1 halaman A4; mingguan/bulanan ≤ 2; tanpa formulir, bayangan, atau ruang kosong |
+| B1 ✅ | Katalog dua kolom: Layanan kiri, Barber kanan; formulir ringkas dengan container query (T4) | `owner/catalog/page.tsx`, `panel.css` | Dua kolom di ≥ 1180 px, satu kolom di bawahnya, tanpa overflow |
+| B2 ✅ | Panel staf mobile: laci + hamburger di topbar; hapus blok sidebar-menggulung di ≤ 920 px (T6) | `staff-shell.tsx`, `sidebar-toggle.tsx`, `globals.css` | Di 390 px: topbar + hamburger; laci memuat nav, pengguna, keluar |
+| B3 ✅ | Beranda di ≤ 400 px: hamburger tidak terpotong (CTA diperpendek jadi "Booking", gap dan padding dirapatkan) (T6) | `landing-header.tsx`, `globals.css` | Pil muat di 320/360/390 px |
+| B4 ✅ | Stylesheet cetak compact untuk Rekap kasir dan owner, dan antrean kasir (T5) | `fase4.css`, `depth.css` (gabung jadi satu blok), `report-view.tsx` | Rekap harian 1 halaman A4; mingguan/bulanan ≤ 2; tanpa formulir, bayangan, atau ruang kosong |
 
 Aturan cetak (B4): `@page { size: A4; margin: 12mm }`; huruf isi 9,5 pt, judul halaman ≤ 20 pt; KPI empat kolom satu baris; Layanan dan Barber berdampingan; baris laporan padding 3–4 px; `break-inside: avoid` hanya pada baris, bukan panel; formulir tutup kas disembunyikan, ringkasan (ekspektasi, hitung fisik, selisih) tetap; kepala cetak berisi nama toko, periode, dan waktu cetak.
 
