@@ -26,9 +26,13 @@ export function CustomerShell({
         current="account"
         action={
           <form action={logoutAction}>
-            <button className="btn btn-ghost btn-sm" type="submit">
+            <button
+              className="btn btn-ghost btn-sm"
+              type="submit"
+              aria-label="Keluar"
+            >
               <LogOutIcon size={15} />
-              Keluar
+              <span className="btn-label">Keluar</span>
             </button>
           </form>
         }
