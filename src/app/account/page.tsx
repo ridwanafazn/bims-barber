@@ -15,17 +15,23 @@ const STATUS_LABEL: Record<string, string> = {
   no_show: 'Tidak hadir',
 };
 
-function dateTimeLabel(date: Date): string {
+function part(date: Date, options: Intl.DateTimeFormatOptions): string {
   return new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+    ...options,
   }).format(date);
 }
+
+const dayLabel = (d: Date) => part(d, { day: 'numeric' });
+const monthLabel = (d: Date) => part(d, { month: 'short' });
+const weekdayLabel = (d: Date) => part(d, { weekday: 'long' });
+const timeLabel = (d: Date) =>
+  part(d, { hour: '2-digit', minute: '2-digit', hour12: false }).replace(
+    ':',
+    '.',
+  );
+const shortDateLabel = (d: Date) =>
+  part(d, { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default async function AccountPage() {
   const session = await requireCustomer();
@@ -50,15 +56,33 @@ export default async function AccountPage() {
     .limit(50);
 
   const now = Date.now();
-  const upcoming = rows.filter(
-    (row) =>
-      row.startAt.getTime() >= now &&
-      (row.status === 'pending' || row.status === 'confirmed'),
-  );
+  const upcoming = rows
+    .filter(
+      (row) =>
+        row.startAt.getTime() >= now &&
+        (row.status === 'pending' || row.status === 'confirmed'),
+    )
+    .sort((a, b) => a.startAt.getTime() - b.startAt.getTime());
   const past = rows.filter((row) => !upcoming.includes(row));
+  const completed = rows.filter((row) => row.status === 'completed').length;
 
   return (
     <>
+      <dl className="acc-summary" aria-label="Ringkasan booking">
+        <div>
+          <dt>Aktif</dt>
+          <dd>{upcoming.length}</dd>
+        </div>
+        <div>
+          <dt>Selesai</dt>
+          <dd>{completed}</dd>
+        </div>
+        <div>
+          <dt>Total</dt>
+          <dd>{rows.length}</dd>
+        </div>
+      </dl>
+
       <div className="account-actions">
         <Link className="btn btn-primary" href="/booking">
           Booking baru
@@ -71,38 +95,46 @@ export default async function AccountPage() {
 
       <section className="account-section">
         <div className="account-section-head">
-          <div>
-            <h2>Booking aktif</h2>
-          </div>
+          <h2>Booking aktif</h2>
           <span className="app-chip">{upcoming.length}</span>
         </div>
 
         {upcoming.length === 0 ? (
-          <div className="app-empty">
-            <CalendarIcon size={28} />
-            <h3>Belum ada booking aktif.</h3>
-            <p>Pilih slot di halaman booking, atau hubungi admin BIMS.</p>
+          <div className="acc-empty">
+            <CalendarIcon size={22} />
+            <p>
+              <strong>Belum ada booking aktif.</strong> Pilih slot di halaman
+              booking.
+            </p>
           </div>
         ) : (
-          <div className="booking-list">
+          <div className="acc-tickets">
             {upcoming.map((row) => (
-              <article className="booking-row booking-row-account" key={row.id}>
-                <div className="booking-row-time">
-                  <strong>{row.externalId ?? '—'}</strong>
+              <article className="acc-ticket" key={row.id}>
+                <div className="acc-ticket-stub">
+                  <span className="acc-ticket-day">
+                    {dayLabel(row.startAt)}
+                  </span>
+                  <span className="acc-ticket-month">
+                    {monthLabel(row.startAt)}
+                  </span>
+                  <span className="acc-ticket-time">
+                    {timeLabel(row.startAt)}
+                  </span>
                 </div>
-                <div className="booking-row-main">
-                  <div>
-                    <strong>{row.serviceName}</strong>
-                    <span>Barber: {row.barberName}</span>
-                  </div>
-                  <p>{dateTimeLabel(row.startAt)}</p>
+                <div className="acc-ticket-body">
+                  <strong>{row.serviceName}</strong>
+                  <span>
+                    {weekdayLabel(row.startAt)} · Barber {row.barberName}
+                  </span>
+                  <code>{row.externalId ?? '—'}</code>
                 </div>
-                <div className="booking-row-side">
+                <div className="acc-ticket-side">
                   <span className={`status-pill is-${row.status}`}>
                     {STATUS_LABEL[row.status] ?? row.status}
                   </span>
                   <Link
-                    className="admin-top-link"
+                    className="btn btn-ghost btn-sm"
                     href={`/booking/manage?code=${encodeURIComponent(
                       row.externalId ?? '',
                     )}`}
@@ -118,36 +150,30 @@ export default async function AccountPage() {
 
       <section className="account-section">
         <div className="account-section-head">
-          <div>
-            <h2>Booking lalu</h2>
-          </div>
+          <h2>Riwayat</h2>
           <span className="app-chip">{past.length}</span>
         </div>
 
         {past.length === 0 ? (
           <p className="app-note">Belum ada riwayat booking.</p>
         ) : (
-          <div className="booking-list">
+          <ul className="acc-history">
             {past.map((row) => (
-              <article className="booking-row booking-row-account" key={row.id}>
-                <div className="booking-row-time">
-                  <strong>{row.externalId ?? '—'}</strong>
+              <li key={row.id}>
+                <time dateTime={row.startAt.toISOString()}>
+                  {shortDateLabel(row.startAt)}
+                  <span>{timeLabel(row.startAt)}</span>
+                </time>
+                <div>
+                  <strong>{row.serviceName}</strong>
+                  <span>Barber {row.barberName}</span>
                 </div>
-                <div className="booking-row-main">
-                  <div>
-                    <strong>{row.serviceName}</strong>
-                    <span>Barber: {row.barberName}</span>
-                  </div>
-                  <p>{dateTimeLabel(row.startAt)}</p>
-                </div>
-                <div className="booking-row-side">
-                  <span className={`status-pill is-${row.status}`}>
-                    {STATUS_LABEL[row.status] ?? row.status}
-                  </span>
-                </div>
-              </article>
+                <span className={`status-pill is-${row.status}`}>
+                  {STATUS_LABEL[row.status] ?? row.status}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
     </>

@@ -1,6 +1,6 @@
 # 17 — Rencana perbaikan UI/UX (9 Des 2026)
 
-**Status:** Rilis 1 dan 2 selesai (9 Des 2026). Rilis 3 dalam pengerjaan.
+**Status:** Rilis 1, 2, dan 3 selesai (9 Des 2026); C2 sebagian dan C3 ditunda.
 **Sumber:** tinjauan klien atas tampilan lokal setelah pergantian font (screenshot: beranda desktop, klik "Layanan", `/account`, `/owner`, `/owner/catalog`, `/cashier`, panel owner di 390 px, beranda di 360 px).
 **Terkait:** [05 Design & UX](./05-design-ux.md) bagian 12–14, [ADR-026](./09-decisions.md), [ADR-027](./09-decisions.md).
 
@@ -51,12 +51,12 @@ Aturan cetak (B4): `@page { size: A4; margin: 12mm }`; huruf isi 9,5 pt, judul h
 ### Paket C — Penyegaran layar pelanggan (± 1–2 hari)
 | ID | Pekerjaan | Selesai bila |
 |---|---|---|
-| C1 | `/account`: kepala profil ringkas (inisial, nama setara h2, nomor terformat `+62 851-5602-0535`), ringkasan 3 angka (aktif, selesai, total), "Booking aktif" sebagai kartu tiket dengan tanggal/jam menonjol dan aksi Kelola/Batalkan, keadaan kosong kecil dengan CTA, riwayat sebagai daftar padat (layanan + barber + tanggal, kode kecil di baris bawah) | Tidak ada elemen yang saling menimpa; layar pertama berisi booking aktif tanpa menggulung di 1280 × 800 dan 390 × 844 |
-| C2 | `/booking`: ringkasan pilihan menempel (sticky) di kolom kiri/kanan desktop, urutan langkah jelas, jam sebagai grid yang mudah disentuh | Form selesai dalam satu layar per langkah di mobile |
-| C3 | `/booking/manage`: pola kartu tiket yang sama dengan C1 | Konsisten dengan akun |
-| C4 | Beranda: kecilkan h1 hero (Bebas Neue ≈ 5 rem), rapikan jarak seksi | Tidak ada judul terpotong di navbar saat menggulir |
+| C1 ✅ | `/account`: kepala profil ringkas (inisial, nama setara h2, nomor terformat `+62 851-5602-0535`), ringkasan 3 angka (aktif, selesai, total), "Booking aktif" sebagai kartu tiket dengan tanggal/jam menonjol dan aksi Kelola/Batalkan, keadaan kosong kecil dengan CTA, riwayat sebagai daftar padat (layanan + barber + tanggal, kode kecil di baris bawah) | Tidak ada elemen yang saling menimpa; layar pertama berisi booking aktif tanpa menggulung di 1280 × 800 dan 390 × 844 | **Selesai:** kepala profil ber-inisial, ringkasan 3 angka, tiket aktif (stub tanggal/jam + kode + Kelola), riwayat padat; diperiksa di 1280 dan 390 px dengan markup contoh (halaman nyata butuh login pelanggan)
+| C2 ◐ | `/booking`: ringkasan pilihan menempel (sticky) di kolom kiri/kanan desktop, urutan langkah jelas, jam sebagai grid yang mudah disentuh | Form selesai dalam satu layar per langkah di mobile | **Sebagian:** tombol jam 48 px / 0,9 rem, judul diperkecil; ringkasan sticky belum (ditunda: butuh perubahan struktur `booking-form`)
+| C3 ⏸ | `/booking/manage`: pola kartu tiket yang sama dengan C1 | Konsisten dengan akun | **Ditunda:** halaman hanya formulir cari; pola tiket baru relevan untuk hasil pencarian di `manage-booking-form` — belum disentuh
+| C4 ✅ | Beranda: kecilkan h1 hero (Bebas Neue ≈ 5 rem), rapikan jarak seksi | Tidak ada judul terpotong di navbar saat menggulir | **Selesai:** h1 hero maks. 5,2 rem; hero muat di layar pertama 1280 × 900
 
-Sebelum C1 dikerjakan: konfirmasi bahwa daftar di atas sesuai yang dimaksud klien dengan "jelek", atau tambahkan keluhan spesifik.
+Catatan: C1 dikerjakan tanpa konfirmasi tambahan dari klien soal arti "jelek"; bila ada keluhan spesifik, tambahkan di sini.
 
 ## 4. Urutan eksekusi dan rilis
 

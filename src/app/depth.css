@@ -1131,6 +1131,268 @@ h3 {
   }
 }
 
+/* ---------- Rilis 3: layar pelanggan ---------- */
+
+.account-main {
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+.account-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  box-shadow: 0 3px 0 #04140f;
+}
+
+.account-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1;
+}
+
+.account-phone {
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.acc-summary > div {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--line);
+}
+
+.acc-summary dt {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.acc-summary dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.acc-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.acc-empty strong {
+  color: var(--ink);
+}
+
+/* Tiket booking aktif */
+.acc-tickets {
+  display: grid;
+  gap: 12px;
+}
+
+.acc-ticket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 var(--line);
+}
+
+.acc-ticket-stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  min-width: 96px;
+  padding: 14px 16px;
+  background: var(--forest);
+  color: var(--bone);
+  border-right: 2px dashed rgba(242, 238, 229, 0.35);
+}
+
+.acc-ticket-day {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 0.9;
+  color: var(--lime);
+}
+
+.acc-ticket-month {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.acc-ticket-time {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.acc-ticket-body {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.acc-ticket-body strong {
+  font-size: 1.05rem;
+}
+
+.acc-ticket-body span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.acc-ticket-body code {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bone);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.acc-ticket-side {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+/* Riwayat padat */
+.acc-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.acc-history li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+}
+
+.acc-history li + li {
+  border-top: 1px solid var(--line);
+}
+
+.acc-history time {
+  display: grid;
+  line-height: 1.25;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-history time span {
+  font-weight: 400;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.acc-history li > div {
+  display: grid;
+  min-width: 0;
+}
+
+.acc-history li > div span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .acc-ticket {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .acc-ticket-side {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    justify-items: start;
+    align-items: center;
+    padding: 10px 16px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .acc-ticket-stub {
+    min-width: 80px;
+  }
+
+  .acc-history li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .acc-history time {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 8px;
+  }
+}
+
+/* Booking: slot lebih mudah ditekan */
+.slot {
+  min-height: 48px;
+  font-size: 0.9rem;
+}
+
+.booking-intro h1 {
+  max-width: 12ch;
+}
+
+/* Beranda: judul hero tidak menelan layar pertama */
+.hero h1 {
+  font-size: clamp(3.2rem, 6.4vw, 5.2rem);
+}
+
 /* ---------- Cetak / PDF: compact, A4 ---------- */
 /* Satu blok untuk semua halaman staf. Target: rekap harian 1 halaman A4,  */
 /* mingguan dan bulanan paling banyak 2. Tanpa tekstur, bayangan, formulir. */
