@@ -3980,7 +3980,7 @@ html:has(.landing) {
 .static-map {
   position: relative;
   display: block;
-  min-height: 420px;
+  min-height: 300px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
@@ -3992,7 +3992,7 @@ html:has(.landing) {
   position: absolute;
   top: 50%;
   left: 50%;
-  filter: saturate(0.9) contrast(1.02);
+  filter: saturate(0.85);
   transition: transform 0.6s var(--ease);
 }
 
@@ -4114,7 +4114,7 @@ html:has(.landing) {
   }
 
   .static-map {
-    min-height: 340px;
+    min-height: 260px;
   }
 }
 
@@ -4238,4 +4238,40 @@ html:has(.landing) {
   .booking-row-account {
     grid-template-columns: 1fr;
   }
+}
+
+/* Tautan di bawah tombol masuk / daftar */
+
+.login-alt {
+  display: grid;
+  gap: 4px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.login-alt p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 44px;
+  font-size: var(--text-ui);
+  color: var(--muted);
+}
+
+.login-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.login-alt a:hover {
+  color: var(--green);
 }

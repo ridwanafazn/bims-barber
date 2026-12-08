@@ -1,8 +1,8 @@
 import { ArrowUpRight } from './icons';
 
-// Peta statis dari tile Esri "Light Gray Canvas" (abu terang, tanpa JavaScript).
+// Peta statis dari tile Esri "World Street Map" (jalan & nama tempat, tanpa JavaScript).
 // Titik dihitung di server; gambar dimuat malas saat bagian ini terlihat.
-const ZOOM = 16;
+const ZOOM = 17;
 const TILE = 256;
 const COLS = 5;
 const ROWS = 3;
@@ -42,7 +42,7 @@ export function StaticMap({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={`${row}-${col}`}
-          src={`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${ZOOM}/${y0 + row}/${x0 + col}`}
+          src={`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${ZOOM}/${y0 + row}/${x0 + col}`}
           alt=""
           width={TILE}
           height={TILE}
@@ -90,7 +90,7 @@ export function StaticMap({
         </em>
       </span>
 
-      <span className="static-map-credit">Esri · © OpenStreetMap</span>
+      <span className="static-map-credit">Esri, HERE, Garmin, © OpenStreetMap</span>
     </a>
   );
 }

@@ -118,10 +118,16 @@ export default async function RegisterPage({
             </SubmitButton>
           </form>
 
-          <p className="login-hint">
-            Sudah punya akun? <Link href="/login">Masuk</Link>. Booking
-            tanpa akun tetap bisa di <Link href="/booking">/booking</Link>.
-          </p>
+          <div className="login-alt">
+            <p>
+              Sudah punya akun?
+              <Link href="/login">Masuk</Link>
+            </p>
+            <p>
+              Hanya mau booking?
+              <Link href="/booking">Booking tanpa akun</Link>
+            </p>
+          </div>
         </div>
       </section>
     </main>

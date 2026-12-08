@@ -19,8 +19,9 @@ const WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_URL;
 const MAPS_URL =
   process.env.NEXT_PUBLIC_MAPS_URL ??
   'https://maps.app.goo.gl/jhMZGRNH6SkSmPBH6';
-const SHOP_LAT = -6.668288;
-const SHOP_LNG = 107.7313536;
+// Kode plus 8P4H+65 (Kasomalang Kulon), dari halaman Google Maps toko.
+const SHOP_LAT = -6.6944375;
+const SHOP_LNG = 107.7279375;
 const INSTAGRAM_URL = 'https://www.instagram.com/bimsbarber_/';
 
 const primaryUrl = '/booking';

@@ -113,10 +113,16 @@ export default async function LoginPage({
             </SubmitButton>
           </form>
 
-          <p className="login-hint">
-            Belum punya akun? <Link href="/register">Daftar</Link>. Ingin
-            booking cepat? <Link href="/booking">Tanpa akun</Link>.
-          </p>
+          <div className="login-alt">
+            <p>
+              Belum punya akun?
+              <Link href="/register">Daftar sekarang</Link>
+            </p>
+            <p>
+              Hanya mau booking?
+              <Link href="/booking">Booking tanpa akun</Link>
+            </p>
+          </div>
         </div>
       </section>
     </main>
