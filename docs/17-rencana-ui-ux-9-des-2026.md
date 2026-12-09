@@ -94,5 +94,7 @@ Permintaan datang bertahap lewat screenshot klien; setiap rilis lulus `tsc`, 134
 | Visual lebih besar, di belakang teks, teks kembali ke posisi ideal; garis di hero | Lapisan `.section-art` (z-index −1) di hero, langkah, manifesto, booking, kelola booking; sisir hero dihapus, watermark "BIMS" tetap | `page.tsx`, `booking/**`, `depth.css` |
 | Pita putih di bawah footer | Halaman pendek flex kolom `min-height: 100dvh`; footer menempel di dasar | `depth.css` |
 | Kenapa "Booking masuk" tidak menghasilkan chat WhatsApp | Rekap "dibuat" dilewati bila nomor yang sama sudah membuat lebih dari satu booking dalam 10 menit (anti-spam, [ADR-029](./09-decisions.md)); pesan masuk normal setelah jeda | `recap.ts`, `service.ts` |
+| Banner baru dan screenshot mobile untuk halaman portofolio | Banner 1600 × 900, galeri lima ponsel, delapan layar mentah; detail di [18](./18-aset-portofolio.md) | `portfolio/` |
+| (Temuan saat pengambilan layar) Gunting hero menimpa angka di ponsel | Di ≤ 760 px gunting pindah ke kanan judul (commit `6f1a022`) | `depth.css` |
 
 **Belum dikerjakan (tidak diminta):** harga layanan masih Rp 0; "Tim aktif 5" memuat akun uji; sampul dan galeri portofolio butuh unggah gambar; gambar OG masih statis; nomor di tautan WhatsApp bisa dipindah ke fragmen `#` bila klien ingin nomor tidak masuk log server (belum diputuskan).
