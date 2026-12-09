@@ -1889,6 +1889,42 @@ h3 {
   }
 }
 
+/* ---------- Booking masuk: isi memenuhi lebar kartu, seimbang kiri-kanan ---------- */
+
+.booking-success {
+  justify-items: stretch;
+  text-align: center;
+}
+
+.booking-success-mark {
+  justify-self: center;
+}
+
+.booking-success > p {
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+.booking-success .booking-summary {
+  text-align: left;
+}
+
+.booking-success .booking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.booking-success .booking-actions .btn {
+  justify-content: center;
+}
+
+@media (max-width: 420px) {
+  .booking-success .booking-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Cetak / PDF: compact, A4 ---------- */
 /* Satu blok untuk semua halaman staf. Target: rekap harian 1 halaman A4,  */
 /* mingguan dan bulanan paling banyak 2. Tanpa tekstur, bayangan, formulir. */
