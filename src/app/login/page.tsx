@@ -31,7 +31,6 @@ export default async function LoginPage({
       <section className="login-brand">
         <div className="login-brand-top">
           <Brand tone="light" href="/" />
-          <Link href="/">Landing</Link>
         </div>
 
         <div className="login-brand-copy">
@@ -42,9 +41,11 @@ export default async function LoginPage({
           </p>
         </div>
 
-        <ChatArtifact compact />
-
-        <p className="login-brand-note">BIMS · Kasomalang, Subang Selatan</p>
+        <nav className="login-brand-links" aria-label="Tautan BIMS">
+          <Link href="/">Beranda</Link>
+          <Link href="/booking">Booking</Link>
+          <Link href="/booking/manage">Kelola booking</Link>
+        </nav>
       </section>
 
       <section className="login-panel">
@@ -85,30 +86,35 @@ export default async function LoginPage({
               required
             />
 
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
+            <div className="login-row">
+              <div className="login-field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+              <div className="login-field">
+                <label htmlFor="code">Kode verifikasi</label>
+                <input
+                  id="code"
+                  name="code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]*"
+                  maxLength={6}
+                  placeholder="Jika aktif"
+                />
+              </div>
+            </div>
 
-            <label htmlFor="code">Kode verifikasi (jika diaktifkan)</label>
-            <input
-              id="code"
-              name="code"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]*"
-              maxLength={6}
-              placeholder="6 digit"
-            />
-            <p className="login-hint">
-              Kosongkan jika belum diaktifkan.
-            </p>
-
-            <SubmitButton pendingLabel="Masuk…" className="btn btn-primary btn-block">
+            <SubmitButton
+              pendingLabel="Masuk…"
+              className="btn btn-primary btn-block"
+            >
               Masuk
             </SubmitButton>
           </form>

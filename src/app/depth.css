@@ -1572,6 +1572,323 @@ h3 {
   }
 }
 
+/* ---------- Looks: login ala panel logo, form padat ---------- */
+
+.login-brand {
+  overflow: hidden;
+}
+
+.login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/brand/mark-white.png') no-repeat 118% 50% / min(86%, 640px);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.login-brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 238, 229, 0.62);
+}
+
+.login-brand-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.login-brand-links a:hover {
+  color: var(--lime);
+}
+
+.login-card {
+  width: min(460px, 100%);
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.login-card-head {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.login-card-head h2 {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.login-card-head p {
+  margin-top: 2px;
+  font-size: 0.82rem;
+}
+
+.login-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+
+.login-form {
+  gap: 8px;
+}
+
+.login-form label {
+  margin-top: 0;
+}
+
+.login-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.login-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.login-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.login-form .btn {
+  margin-top: 6px;
+}
+
+.login-hint {
+  margin-top: 0;
+}
+
+.login-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-top: 12px;
+  padding-top: 6px;
+}
+
+.login-alt p {
+  justify-content: flex-start;
+  gap: 0 8px;
+}
+
+@media (max-width: 440px) {
+  .login-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .login-brand-links {
+    display: none;
+  }
+
+  .login-brand::before {
+    background-position: 130% 50%;
+    background-size: 300px;
+  }
+}
+
+/* ---------- Looks: latar garis (line art) dan ikon ---------- */
+
+.steps-art svg,
+.manifesto-art svg,
+.booking-art svg {
+  display: block;
+  height: auto;
+}
+
+.steps-art svg *,
+.manifesto-art svg *,
+.booking-art svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.steps-art {
+  display: grid;
+  gap: 16px;
+  max-width: 300px;
+  margin-top: 34px;
+  color: var(--forest);
+  opacity: 0.2;
+}
+
+.steps-art svg:first-child {
+  width: 62%;
+}
+
+.steps-art svg:last-child {
+  width: 82%;
+  margin-left: 18%;
+}
+
+@media (max-width: 900px) {
+  .steps-art {
+    display: none;
+  }
+}
+
+.steps li {
+  padding-right: 68px;
+}
+
+.step-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--green);
+  opacity: 0.5;
+}
+
+.manifesto-lead {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.manifesto-art {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 3vw, 32px);
+  max-width: 430px;
+  color: var(--bone);
+  opacity: 0.22;
+}
+
+.manifesto-art svg:first-child {
+  width: 68%;
+}
+
+.manifesto-art svg:last-child {
+  width: 22%;
+}
+
+.booking-art {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: 30px;
+  color: var(--forest);
+  opacity: 0.2;
+}
+
+.booking-art svg:first-child {
+  width: 150px;
+}
+
+.booking-art svg:last-child {
+  width: 110px;
+}
+
+@media (max-width: 900px) {
+  .booking-art {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps li {
+    padding-right: 22px;
+  }
+
+  .step-icon {
+    display: none;
+  }
+}
+
+/* ---------- Looks: footer padat dengan ikon ---------- */
+
+.site-footer {
+  padding: 24px 0 12px;
+}
+
+.footer-grid {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.footer-brand p {
+  margin-top: 0;
+}
+
+.footer-nav {
+  gap: 0 22px;
+  margin-left: auto;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-icons a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(242, 238, 229, 0.22);
+  border-radius: 50%;
+  color: rgba(242, 238, 229, 0.82);
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.12s var(--ease);
+}
+
+.footer-icons a:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.footer-icons a:active {
+  transform: scale(0.94);
+}
+
+.footer-bottom {
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+@media (max-width: 1040px) {
+  .footer-nav {
+    margin-left: 0;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+
 /* ---------- Cetak / PDF: compact, A4 ---------- */
 /* Satu blok untuk semua halaman staf. Target: rekap harian 1 halaman A4,  */
 /* mingguan dan bulanan paling banyak 2. Tanpa tekstur, bayangan, formulir. */

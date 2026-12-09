@@ -203,3 +203,32 @@ export function SidebarIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function InstagramIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="0.6" />
+    </Icon>
+  );
+}
+
+export function WhatsAppIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 21l1.6-4.7A8.6 8.6 0 1 1 8 19.6L3 21z" />
+      <path d="M9.2 8.8c.2 2.4 2.6 4.8 5.2 5.4l1.3-1.3-2-1-.9.8c-.8-.4-1.5-1.1-1.9-1.9l.8-.9-1-2L9.2 8.8z" />
+    </Icon>
+  );
+}
+
+export function ChairIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 3.5h5a2 2 0 0 1 2 2V12H8z" />
+      <path d="M6 12h13v3.2H6z" />
+      <path d="M12 15.2V19M8 21h8M15 8.5h3" />
+    </Icon>
+  );
+}

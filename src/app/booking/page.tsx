@@ -4,6 +4,7 @@ import { Brand } from '@/components/brand';
 import { SiteHeader } from '@/components/site-header';
 import { BookingForm } from '@/components/booking-form';
 import { ClockIcon, MapPinIcon, ScissorsIcon } from '@/components/icons';
+import { LineChair, LineScissors } from '@/components/line-art';
 
 export const metadata: Metadata = {
   title: 'Booking',
@@ -76,9 +77,14 @@ export default function BookingPage() {
             </div>
           </dl>
 
+          <div className="booking-art" aria-hidden="true">
+            <LineChair />
+            <LineScissors />
+          </div>
+
           <p className="booking-note">
-            Harga yang belum tercantum akan dikonfirmasi saat booking. Tidak
-            ada biaya tersembunyi.
+            Harga yang belum tercantum akan dikonfirmasi saat booking. Tidak ada
+            biaya tersembunyi.
           </p>
         </section>
 

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Brand } from '@/components/brand';
-import { ChatArtifact } from '@/components/chat-artifact';
 import { UserIcon } from '@/components/icons';
 import { SubmitButton } from '@/components/submit-button';
 import { getAppSession, sessionHome } from '@/server/auth/session';
@@ -39,7 +38,6 @@ export default async function RegisterPage({
       <section className="login-brand">
         <div className="login-brand-top">
           <Brand tone="light" href="/" />
-          <Link href="/">Landing</Link>
         </div>
 
         <div className="login-brand-copy">
@@ -50,19 +48,23 @@ export default async function RegisterPage({
           </p>
         </div>
 
-        <ChatArtifact compact />
-
-        <p className="login-brand-note">BIMS · Kasomalang, Subang Selatan</p>
+        <nav className="login-brand-links" aria-label="Tautan BIMS">
+          <Link href="/">Beranda</Link>
+          <Link href="/booking">Booking</Link>
+          <Link href="/booking/manage">Kelola booking</Link>
+        </nav>
       </section>
 
       <section className="login-panel">
         <div className="login-card">
           <div className="login-card-head">
             <span className="login-icon">
-              <UserIcon size={22} />
+              <UserIcon size={20} />
             </span>
-            <h2>Buat akun</h2>
-            <p>Nomor WhatsApp + password.</p>
+            <div>
+              <h2>Buat akun</h2>
+              <p>Nomor WhatsApp + password.</p>
+            </div>
           </div>
 
           {error ? (
@@ -72,48 +74,61 @@ export default async function RegisterPage({
           ) : null}
 
           <form action={registerAction} className="login-form">
-            <label htmlFor="name">Nama</label>
-            <input
-              id="name"
-              name="name"
-              autoComplete="name"
-              placeholder="Nama kamu"
-              required
-            />
+            <div className="login-row">
+              <div className="login-field">
+                <label htmlFor="name">Nama</label>
+                <input
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Nama kamu"
+                  required
+                />
+              </div>
+              <div className="login-field">
+                <label htmlFor="phone">Nomor WhatsApp</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  placeholder="08xxxxxxxxxx"
+                  required
+                />
+              </div>
+            </div>
 
-            <label htmlFor="phone">Nomor WhatsApp</label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="08xxxxxxxxxx"
-              required
-            />
-
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="new-password"
-              required
-            />
+            <div className="login-row">
+              <div className="login-field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                />
+              </div>
+              <div className="login-field">
+                <label htmlFor="confirm">Ulangi password</label>
+                <input
+                  id="confirm"
+                  name="confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                />
+              </div>
+            </div>
             <p className="login-hint">
-              Minimal 8 karakter, kombinasi huruf dan angka.
+              Password minimal 8 karakter, kombinasi huruf dan angka.
             </p>
 
-            <label htmlFor="confirm">Ulangi password</label>
-            <input
-              id="confirm"
-              name="confirm"
-              type="password"
-              autoComplete="new-password"
-              required
-            />
-
-            <SubmitButton pendingLabel="Mendaftar…" className="btn btn-primary btn-block">
+            <SubmitButton
+              pendingLabel="Mendaftar…"
+              className="btn btn-primary btn-block"
+            >
               Daftar
             </SubmitButton>
           </form>

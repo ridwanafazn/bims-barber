@@ -4,10 +4,20 @@ import { LandingHeader } from '@/components/landing-header';
 import { StaticMap } from '@/components/static-map';
 import {
   ArrowUpRight,
+  CalendarIcon,
+  ChairIcon,
   ClockIcon,
+  InstagramIcon,
   MapPinIcon,
   ScissorsIcon,
+  WhatsAppIcon,
 } from '@/components/icons';
+import {
+  LineChair,
+  LineComb,
+  LineMirror,
+  LineScissors,
+} from '@/components/line-art';
 
 export const metadata: Metadata = {
   title: {
@@ -134,11 +144,16 @@ export default function LandingPage() {
                 Kamu tidak perlu datang untuk bertanya. Pilih sendiri dari web,
                 bukti booking langsung masuk ke WhatsApp-mu.
               </p>
+              <div className="steps-art" aria-hidden="true">
+                <LineScissors />
+                <LineComb />
+              </div>
             </div>
 
             <ol className="steps">
               <li>
                 <span className="step-num">01</span>
+                <ScissorsIcon className="step-icon" size={24} />
                 <div>
                   <h3>Pilih layanan</h3>
                   <p>
@@ -149,6 +164,7 @@ export default function LandingPage() {
               </li>
               <li>
                 <span className="step-num">02</span>
+                <CalendarIcon className="step-icon" size={24} />
                 <div>
                   <h3>Pilih barber dan jam</h3>
                   <p>
@@ -159,6 +175,7 @@ export default function LandingPage() {
               </li>
               <li>
                 <span className="step-num">03</span>
+                <ChairIcon className="step-icon" size={24} />
                 <div>
                   <h3>Datang, duduk, selesai</h3>
                   <p>
@@ -173,7 +190,13 @@ export default function LandingPage() {
 
         <section className="section section-manifesto">
           <div className="container manifesto">
-            <h2>Rambut yang tepat dimulai dari pertanyaan yang tepat.</h2>
+            <div className="manifesto-lead">
+              <h2>Rambut yang tepat dimulai dari pertanyaan yang tepat.</h2>
+              <div className="manifesto-art" aria-hidden="true">
+                <LineChair />
+                <LineMirror />
+              </div>
+            </div>
             <div className="manifesto-body">
               <p>
                 Kami tidak mulai dari gunting. Kami mulai dari melihat
@@ -247,23 +270,40 @@ export default function LandingPage() {
           </div>
           <nav className="footer-nav" aria-label="Tautan BIMS">
             <a href="/booking">Booking</a>
-            {WHATSAPP_URL ? (
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                WhatsApp
-                <ArrowUpRight size={14} />
-              </a>
-            ) : null}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-              Instagram
-              <ArrowUpRight size={14} />
-            </a>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer">
-              Google Maps
-              <ArrowUpRight size={14} />
-            </a>
             <a href="/booking/manage">Kelola booking</a>
             <a href="/dashboard">Akun</a>
           </nav>
+          <div className="footer-icons">
+            {WHATSAPP_URL ? (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp BIMS"
+                title="WhatsApp"
+              >
+                <WhatsAppIcon size={20} />
+              </a>
+            ) : null}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram BIMS"
+              title="Instagram"
+            >
+              <InstagramIcon size={20} />
+            </a>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Lokasi BIMS di Google Maps"
+              title="Google Maps"
+            >
+              <MapPinIcon size={20} />
+            </a>
+          </div>
         </div>
         <div className="container footer-bottom">
           <span>© 2026 BIMS · Kasomalang, Subang Selatan</span>
