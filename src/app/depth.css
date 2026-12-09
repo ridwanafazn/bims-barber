@@ -1755,6 +1755,17 @@ h3 {
   transform: translateY(-50%);
 }
 
+/* Ponsel: gunting pindah ke ruang kosong di kanan judul, tidak menimpa angka jam/lokasi */
+@media (max-width: 760px) {
+  .hero-line svg:first-child {
+    left: auto;
+    right: -6%;
+    top: 128px;
+    width: 52vw;
+    transform: none;
+  }
+}
+
 /* Langkah: gunting besar di belakang judul, sisir di bawahnya */
 .steps-art {
   inset: 0;
