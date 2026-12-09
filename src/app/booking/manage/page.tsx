@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
+import { LineComb, LineScissors } from '@/components/line-art';
 import { SiteHeader } from '@/components/site-header';
 import { ManageBookingForm } from '@/components/manage-booking-form';
 
@@ -31,6 +32,11 @@ export default async function ManageBookingPage({
 
       <main className="container booking-shell" id="manage-main">
         <section className="booking-intro">
+          <div className="section-art booking-art" aria-hidden="true">
+            <LineScissors />
+            <LineComb />
+          </div>
+
           <h1>Kelola booking.</h1>
           <p>
             Masukkan kode booking dan nomor WhatsApp yang dipakai saat booking.

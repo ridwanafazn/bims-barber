@@ -48,6 +48,10 @@ export default function LandingPage() {
 
       <main id="main">
         <section className="hero">
+          <div className="section-art hero-line" aria-hidden="true">
+            <LineScissors />
+            <LineComb />
+          </div>
           <span className="hero-mark" aria-hidden="true">
             BIMS
           </span>
@@ -137,6 +141,10 @@ export default function LandingPage() {
         </section>
 
         <section className="section section-steps" id="cara">
+          <div className="section-art steps-art" aria-hidden="true">
+            <LineScissors />
+            <LineComb />
+          </div>
           <div className="container split">
             <div className="section-intro">
               <h2>Tiga langkah, tanpa antre.</h2>
@@ -144,10 +152,6 @@ export default function LandingPage() {
                 Kamu tidak perlu datang untuk bertanya. Pilih sendiri dari web,
                 bukti booking langsung masuk ke WhatsApp-mu.
               </p>
-              <div className="steps-art" aria-hidden="true">
-                <LineScissors />
-                <LineComb />
-              </div>
             </div>
 
             <ol className="steps">
@@ -189,14 +193,12 @@ export default function LandingPage() {
         </section>
 
         <section className="section section-manifesto">
+          <div className="section-art manifesto-art" aria-hidden="true">
+            <LineChair />
+            <LineMirror />
+          </div>
           <div className="container manifesto">
-            <div className="manifesto-lead">
-              <h2>Rambut yang tepat dimulai dari pertanyaan yang tepat.</h2>
-              <div className="manifesto-art" aria-hidden="true">
-                <LineChair />
-                <LineMirror />
-              </div>
-            </div>
+            <h2>Rambut yang tepat dimulai dari pertanyaan yang tepat.</h2>
             <div className="manifesto-body">
               <p>
                 Kami tidak mulai dari gunting. Kami mulai dari melihat

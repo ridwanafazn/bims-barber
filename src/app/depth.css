@@ -1707,41 +1707,129 @@ h3 {
   }
 }
 
-/* ---------- Looks: latar garis (line art) dan ikon ---------- */
+/* ---------- Looks: latar garis (line art) di belakang teks, dan ikon ---------- */
 
-.steps-art svg,
-.manifesto-art svg,
-.booking-art svg {
+/* Art duduk di belakang konten (z-index -1 di dalam konteks tumpukan induk);
+   teks tetap di posisi aslinya. */
+.hero,
+.section-steps,
+.section-manifesto,
+.booking-intro {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero,
+.section-steps,
+.section-manifesto {
+  overflow: hidden;
+}
+
+.section-art {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.section-art svg {
+  position: absolute;
   display: block;
   height: auto;
 }
 
-.steps-art svg *,
-.manifesto-art svg *,
-.booking-art svg * {
+.section-art svg * {
   vector-effect: non-scaling-stroke;
 }
 
+/* Hero: gunting besar di kiri-bawah, sisir di tengah-bawah */
+.hero-line {
+  inset: 0;
+  color: var(--bone);
+  opacity: 0.14;
+}
+
+.hero-line svg:first-child {
+  left: 3%;
+  top: 52%;
+  width: min(46vw, 600px);
+  transform: translateY(-50%);
+}
+
+.hero-line svg:last-child {
+  right: 2%;
+  bottom: 3%;
+  width: min(34vw, 460px);
+}
+
+/* Langkah: gunting besar di belakang judul, sisir di bawahnya */
 .steps-art {
-  display: grid;
-  gap: 16px;
-  max-width: 300px;
-  margin-top: 34px;
+  inset: 0;
   color: var(--forest);
-  opacity: 0.2;
+  opacity: 0.09;
 }
 
 .steps-art svg:first-child {
-  width: 62%;
+  left: -3%;
+  top: 50%;
+  width: min(40vw, 540px);
+  transform: translateY(-50%);
 }
 
 .steps-art svg:last-child {
-  width: 82%;
-  margin-left: 18%;
+  left: 8%;
+  bottom: 5%;
+  width: min(26vw, 360px);
+}
+
+/* Manifesto: kursi besar di belakang judul, cermin di kanan */
+.manifesto-art {
+  inset: 0;
+  color: var(--bone);
+  opacity: 0.14;
+}
+
+.manifesto-art svg:first-child {
+  left: 3%;
+  top: 50%;
+  width: min(34vw, 440px);
+  transform: translateY(-50%);
+}
+
+.manifesto-art svg:last-child {
+  right: 5%;
+  top: 6%;
+  width: min(14vw, 190px);
+}
+
+/* Booking dan Kelola booking: di belakang kolom intro */
+.booking-art {
+  inset: -40px -20px -40px -20px;
+  color: var(--forest);
+  opacity: 0.09;
+}
+
+.booking-art svg:first-child {
+  right: -6%;
+  bottom: 0;
+  width: min(36vw, 460px);
+}
+
+.booking-art svg:last-child {
+  left: -4%;
+  bottom: 26%;
+  width: min(22vw, 300px);
 }
 
 @media (max-width: 900px) {
-  .steps-art {
+  .booking-art {
+    opacity: 0.07;
+  }
+
+  .booking-art svg:first-child {
+    width: 300px;
+  }
+
+  .booking-art svg:last-child {
     display: none;
   }
 }
@@ -1756,52 +1844,6 @@ h3 {
   right: 24px;
   color: var(--green);
   opacity: 0.5;
-}
-
-.manifesto-lead {
-  display: grid;
-  align-content: start;
-  gap: 32px;
-}
-
-.manifesto-art {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(14px, 3vw, 32px);
-  max-width: 430px;
-  color: var(--bone);
-  opacity: 0.22;
-}
-
-.manifesto-art svg:first-child {
-  width: 68%;
-}
-
-.manifesto-art svg:last-child {
-  width: 22%;
-}
-
-.booking-art {
-  display: flex;
-  align-items: flex-end;
-  gap: 28px;
-  margin-top: 30px;
-  color: var(--forest);
-  opacity: 0.2;
-}
-
-.booking-art svg:first-child {
-  width: 150px;
-}
-
-.booking-art svg:last-child {
-  width: 110px;
-}
-
-@media (max-width: 900px) {
-  .booking-art {
-    display: none;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1923,6 +1965,22 @@ h3 {
   .booking-success .booking-actions {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Halaman pendek: footer menempel di dasar layar ---------- */
+
+.booking-page,
+.account-page {
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.booking-page > main,
+.account-page > main {
+  flex: 1 0 auto;
 }
 
 /* ---------- Cetak / PDF: compact, A4 ---------- */

@@ -77,7 +77,7 @@ export default function BookingPage() {
             </div>
           </dl>
 
-          <div className="booking-art" aria-hidden="true">
+          <div className="section-art booking-art" aria-hidden="true">
             <LineChair />
             <LineScissors />
           </div>
