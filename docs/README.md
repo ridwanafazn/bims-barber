@@ -2,7 +2,7 @@
 
 Dokumen kerja proyek. Semua keputusan produk, data, teknis, dan desain harus bisa dilacak ke salah satu file di sini.
 
-**Fase sekarang:** Fase 0–4 selesai; Fase 5 (Retensi) berikutnya. Arah dan gate ada di [Nakhoda](./00-nakhoda.md).
+**Fase sekarang:** Fase 0–4 selesai; Fase 5 (Retensi) berikutnya. Arah dan gate ada di [Nakhoda](./00-nakhoda.md). Penyegaran UI/UX 9–10 Des 2026 selesai ([05](./05-design-ux.md) §12–14, [17](./17-rencana-ui-ux-9-des-2026.md), [ADR-026–029](./09-decisions.md)).
 
 ## Peta dokumen
 
@@ -13,7 +13,7 @@ Dokumen kerja proyek. Semua keputusan produk, data, teknis, dan desain harus bis
 | 02 | [PRD](./02-prd.md) | Kenapa kita membangun ini, untuk siapa, batasnya apa? | Klien, PM, eng, design | Draft |
 | 03 | [ERD](./03-erd.md) | Data apa yang disimpan, di mana, dan bagaimana hubungannya? | Eng, data | Draft |
 | 04 | [TRD](./04-trd.md) | Bagaimana sistem dibangun dan dioperasikan? | Eng, DevOps | Draft |
-| 05 | [Design & UX](./05-design-ux.md) | Bagaimana rasanya produk ini, dan copy-nya apa? | Design, eng, klien | Draft |
+| 05 | [Design & UX](./05-design-ux.md) | Bagaimana rasanya produk ini, dan copy-nya apa? | Design, eng, klien | Living |
 | 06 | [Security & Privacy](./06-security-privacy.md) | Apa risikonya dan bagaimana kita melindungi data? | Eng, klien | Draft |
 | 07 | [Analytics](./07-analytics.md) | Bagaimana kita tahu ini berhasil? | PM, klien, eng | Draft |
 | 08 | [Tasks](./08-tasks.md) | Arsip rencana awal; arah baru ada di Nakhoda | PM, eng | Arsip |
@@ -25,7 +25,7 @@ Dokumen kerja proyek. Semua keputusan produk, data, teknis, dan desain harus bis
 | 14 | [Model Managed Service](./14-managed-service.md) | Scope, SLA, roadmap, komersial, exit plan | Klien, PM | Living |
 | 15 | [Arsitektur Sederhana](./15-simplified-architecture.md) | Postgres + WhatsApp, tanpa Apps Script/AI | Eng, PM | Living |
 | 16 | [Peran, Rekap, Responsif, Channel](./16-peran-rekap-channel.md) | Siapa login, rekap apa, responsif, Fonnte vs Meta | Semua | Disepakati |
-| 17 | [Rencana UI/UX 9 Des 2026](./17-rencana-ui-ux-9-des-2026.md) | Temuan tinjauan klien, analisis, paket kerja, urutan rilis | Eng, design, klien | Rencana |
+| 17 | [Rencana UI/UX 9 Des 2026](./17-rencana-ui-ux-9-des-2026.md) | Temuan tinjauan klien, analisis, paket kerja, urutan rilis; bagian 7 memuat tindak lanjut 10 Des | Eng, design, klien | Selesai |
 
 ## Urutan baca per peran
 

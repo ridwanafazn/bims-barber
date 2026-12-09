@@ -20,7 +20,7 @@ Model bisnis: **Managed service** — [docs/14-managed-service.md](./docs/14-man
 
 ## Mulai dari mana
 
-1. [Nakhoda pengembangan](./docs/00-nakhoda.md) — arah, 7 fase, gate, metrik
+1. [Nakhoda pengembangan](./docs/00-nakhoda.md) — arah, 8 fase, gate, metrik
 2. [Peta dokumen](./docs/README.md)
 3. [PRD](./docs/02-prd.md) — kenapa & apa
 4. [ERD](./docs/03-erd.md) — data
@@ -40,10 +40,10 @@ Model bisnis: **Managed service** — [docs/14-managed-service.md](./docs/14-man
 |---|---|
 | `/` | Landing publik BIMS |
 | `/booking` | Booking web |
-| `/booking/manage` | Lihat/batalkan booking dengan kode + nomor |
+| `/booking/manage` | Lihat/batalkan booking dengan kode + nomor (tautan WhatsApp `?code=&phone=` langsung mencari) |
 | `/login` | Login staf & pelanggan (nomor/username + password) |
 | `/register` | Akun pelanggan opsional |
-| `/owner` | Panel owner: ringkasan toko, antrean berikutnya, katalog, tim |
+| `/owner` | Panel owner: ringkasan toko, antrean berikutnya, katalog (tab Layanan \| Barber), tim |
 | `/cashier` | Panel kasir: KPI hari ini, antrean, status, pembayaran |
 | `/cashier/new` | Walk-in |
 | `/cashier/reports` | Rekap harian, tutup kas, export CSV |
@@ -61,9 +61,10 @@ CTA landing sekarang mengarah ke `/booking`. `NEXT_PUBLIC_WHATSAPP_URL` hanya un
 
 - Next.js 16 (App Router) · TypeScript
 - PostgreSQL (Neon) · Drizzle ORM
-- WhatsApp provider: Meta (sekarang) / Fonnte via adapter
+- WhatsApp provider: Fonnte via adapter (Meta hanya exit plan)
 - Vitest
-- Logo & merek: BIMS "Barber and Shop" (`public/brand/`); gaya panel staf di `src/app/panel.css`
+- Logo & merek: BIMS "Barber and Shop" (`public/brand/`); gaya panel staf di `src/app/panel.css`; lapisan visual di `src/app/depth.css`
+- Font: Bebas Neue (judul) + Poppins (isi) lewat `@fontsource`; ilustrasi garis di `src/components/line-art.tsx`
 
 ## Menjalankan
 
@@ -77,6 +78,8 @@ npm run dev
 ```
 
 Password owner ada di `.env.local` (`ADMIN_PASSWORD`). Jangan commit file itu.
+
+Tes: `npm test` (Vitest, 134 tes); cek tipe `npx tsc --noEmit`; build `npm run build`.
 
 Status lokal: `http://localhost:3000` · Production: `https://bims-front-desk.vercel.app` · Booking: `/booking` · Login: `/login` · Health: `/api/health` · Admin: `/admin`.
 

@@ -50,7 +50,6 @@ export default function LandingPage() {
         <section className="hero">
           <div className="section-art hero-line" aria-hidden="true">
             <LineScissors />
-            <LineComb />
           </div>
           <span className="hero-mark" aria-hidden="true">
             BIMS

@@ -7,10 +7,10 @@ Menu selalu sama: **Beranda · Booking · Kelola booking · Akun**.
 
 | Halaman | Fungsi |
 |---|---|
-| `/` | Landing (navbar melayang; triple-klik ruang kosong tengah -> `/dashboard`) |
+| `/` | Landing (navbar melayang berisi Kelola booking + Booking; footer padat dengan ikon Instagram/WhatsApp/Maps; triple-klik ruang kosong tengah -> `/dashboard`) |
 | `/booking` | Pesan slot |
-| `/booking/manage` | Lihat / ganti jadwal / batalkan dengan kode + nomor WA |
-| `/register`, `/login` | Buat akun pelanggan / masuk (semua peran) |
+| `/booking/manage` | Lihat / ganti jadwal / batalkan dengan kode + nomor WA. Tautan di pesan WhatsApp memakai `?code=&phone=` dan langsung mencari |
+| `/register`, `/login` | Buat akun pelanggan / masuk (semua peran). Panel kiri berlatar logo BIMS; formulir padat dua kolom |
 
 `Akun` -> `/dashboard`, yang mengarahkan sesuai sesi:
 belum masuk -> `/login`, pelanggan -> `/account`, staf -> beranda perannya.
@@ -34,6 +34,7 @@ Berpindah menu menampilkan kerangka (`loading.tsx`); galat halaman menampilkan t
 | `/cashier/new` | Tambah walk-in |
 | `/cashier/reports` | Rekap harian, tutup kas, Export CSV, cetak |
 | `/owner` | KPI toko dan antrean berikutnya (selebar konten; navigasi hanya lewat sidebar) |
+| `/owner/catalog` | Tab Layanan \| Barber (satu panel per klik; `?tab=barber`) |
 | `/owner/reports` | Rekap harian / mingguan / bulanan |
 | `/barber` | Jadwal 7 hari, tandai selesai |
 

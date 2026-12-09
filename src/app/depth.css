@@ -1755,12 +1755,6 @@ h3 {
   transform: translateY(-50%);
 }
 
-.hero-line svg:last-child {
-  right: 2%;
-  bottom: 3%;
-  width: min(34vw, 460px);
-}
-
 /* Langkah: gunting besar di belakang judul, sisir di bawahnya */
 .steps-art {
   inset: 0;

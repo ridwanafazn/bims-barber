@@ -4,7 +4,7 @@
 |---|---|
 | Status | **Living — 8 fase (0–7)** |
 | Pemilik | Product + Engineering |
-| Terakhir diperbarui | 21 Nov 2026 |
+| Terakhir diperbarui | 10 Des 2026 |
 | Menggantikan | Urutan fase di `docs/08-tasks.md` (arsip) |
 | Dokumen terkait | [PRD](./02-prd.md) · [ERD](./03-erd.md) · [Arsitektur](./15-simplified-architecture.md) · [ADR](./09-decisions.md) · [Managed service](./14-managed-service.md) |
 
@@ -474,12 +474,13 @@ Kalau ada permintaan masuk ke daftar ini, jawab: **“Itu proyek terpisah, bukan
 |---|---|
 | Production | `https://bims-front-desk.vercel.app` |
 | Booking web | Selesai — slot per jam, slot penuh disabled, 2 barber |
-| WhatsApp | Produksi masih Meta test; adapter **Fonnte** sudah ada, tinggal token/nomor |
+| WhatsApp | **Fonnte** aktif; rekap "booking tercatat" masuk ke WhatsApp pelanggan (dibatasi 1 per 10 menit per pelanggan, [ADR-029](./09-decisions.md)) |
 | Reminder | Kode siap; template `reminder_h1` masih PENDING (opsional untuk Fonnte) |
 | Panel staf | Sementara `/admin`; login multi-peran sudah aktif |
 | Auth | Owner/cashier/barber/customer; TOTP tersedia; password owner sudah dirotasi |
 | Database | Postgres + constraint anti-overlap; seed 3 layanan (60 menit), 2 barber |
-| Test | 113 test lulus; typecheck + build lulus |
+| Test | 134 test lulus; typecheck + build lulus |
+| Tampilan | Font Bebas Neue + Poppins, tekstur dan bayangan berlapis, ilustrasi garis latar, login/daftar berlatar logo, footer padat (9–10 Des 2026; [05](./05-design-ux.md) §12–14) |
 | Fase 2 | **Selesai** (2FA owner/cashier tinggal diaktifkan) |
 | Fase 3 | **Selesai** — walk-in, agenda, status, riwayat, promo, blokir, export |
 | Fase 4 | **Selesai** — pembayaran, komisi, rekap, tutup kas, print, digest WA |

@@ -25,91 +25,91 @@ colors:
   shadow-artifact: "rgba(3, 16, 11, 0.38)"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2.9rem, 6.2vw, 5.6rem)"
     fontWeight: 600
     lineHeight: 0.94
     letterSpacing: "-0.03em"
   display-manifesto:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2.2rem, 4.4vw, 4rem)"
     fontWeight: 650
     lineHeight: 1
     letterSpacing: "-0.03em"
   display-status:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2.4rem, 4.8vw, 4.4rem)"
     fontWeight: 600
     lineHeight: 0.98
     letterSpacing: "-0.03em"
   display-login:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2.4rem, 4vw, 3.6rem)"
     fontWeight: 600
     lineHeight: 0.98
     letterSpacing: "-0.03em"
   display-mobile:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2.6rem, 13vw, 3.4rem)"
     fontWeight: 600
     lineHeight: 0.95
     letterSpacing: "-0.03em"
   heading-2:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
     fontWeight: 650
     lineHeight: 1
     letterSpacing: "-0.03em"
   heading-3:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "1.18rem"
     fontWeight: 650
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   title-lg:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "1.7rem"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   title:
-    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Bebas Neue, Impact, Segoe UI, sans-serif"
     fontSize: "1.4rem"
     fontWeight: 650
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "1.18rem"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "0em"
   body:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "0em"
   ui:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "0.88rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   small:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "0.8rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   caption:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "0.7rem"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "0em"
   micro:
-    fontFamily: "Archivo Variable, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Poppins, Segoe UI, system-ui, sans-serif"
     fontSize: "0.62rem"
     fontWeight: 600
     lineHeight: 1.3
@@ -202,11 +202,11 @@ Tiga mode permukaan:
 
 ## Typography
 
-- Display: **Bricolage Grotesque Variable** (self-hosted lewat `@fontsource-variable`). Dipakai untuk h1–h3, angka besar, dan monogram.
-- UI/body: **Archivo Variable** (self-hosted). Dipakai untuk body, label, tombol, dan data.
+- Display: **Bebas Neue** (self-hosted lewat `@fontsource/bebas-neue`, bobot 400 saja; judul h1–h4 otomatis huruf besar). Dipakai untuk judul, nama brand, angka KPI, dan jam. Menggantikan Bricolage Grotesque ([ADR-027](./docs/09-decisions.md)).
+- UI/body: **Poppins** 400/500/600/700 (`@fontsource/poppins`). Dipakai untuk body, label, tombol, dan data. Menggantikan Archivo; ±8 % lebih lebar, jadi layout padat perlu diuji di 360 px.
 - Display maksimal 6rem; tracking tidak lebih rapat dari `-0.03em`; body measure 65–75ch.
 - Angka waktu, kode booking, dan metrik memakai `font-variant-numeric: tabular-nums`.
-- Tidak ada Inter-as-display, Playfair, atau mono sebagai kostum teknis.
+- Tidak ada Inter-as-display, Playfair, atau mono sebagai kostum teknis. Nilai `fontWeight` dan `letterSpacing` di front matter untuk token display mengikuti font lama; Bebas Neue hanya punya bobot 400 dan dirender dengan tracking normal.
 
 ## Layout
 
@@ -264,3 +264,13 @@ Tiga mode permukaan:
 - `::selection` limau di atas hijau; scrollbar dan caret mewarisi palet.
 - Navigasi admin punya skip link, `aria-current`, dan label form.
 - Status tidak pernah hanya warna; selalu ada teks.
+
+## Pembaruan 8–10 Des 2026 (menimpa aturan di atas bila bertentangan)
+
+Rujukan lengkap: [docs/05-design-ux.md](./docs/05-design-ux.md) §12–14, [ADR-026](./docs/09-decisions.md), [ADR-027](./docs/09-decisions.md), [ADR-028](./docs/09-decisions.md).
+
+- **Elevasi:** boleh bayangan berlapis (tepi atas terang, bayangan kontak, bayangan jatuh) dan tombol bertepi keras 3 px yang bisa "ditekan"; bintik kertas halus di permukaan. Tetap **tanpa** gradasi, kilap, glass, arsiran/garis diagonal.
+- **Ilustrasi garis:** kursi, cermin, gunting, sisir (`src/components/line-art.tsx`) hanya sebagai lapisan latar samar (9–14 %, `aria-hidden`, z-index −1) di belakang teks; teks tidak pernah dipindah demi ilustrasi. Watermark teks "BIMS" di hero dipertahankan.
+- **Ikon:** SVG satu keluarga di `src/components/icons.tsx` (termasuk Instagram, WhatsApp, kursi) dipakai di langkah booking dan footer.
+- **Chat artifact:** tidak lagi dipakai di login/daftar; panel kiri memakai logo BIMS besar (7 %) sebagai watermark.
+- **Halaman pendek:** footer menempel di dasar layar (`min-height: 100dvh`, flex kolom).

@@ -35,6 +35,13 @@ Catatan keputusan arsitektur & produk. Satu keputusan, satu entri. Jangan dihapu
 | ADR-020 | Akun customer opsional; guest booking tetap | Accepted |
 | ADR-021 | Fonnte sebagai provider WhatsApp via adapter | Accepted |
 | ADR-022 | Rekap in-app + CSV + print + digest WA | Accepted |
+| ADR-023 | Pola UI panel staf: KPI, antrean kartu, navigasi tanggal tunggal | Accepted |
+| ADR-024 | Wilayah fungsi sin1 dan cache sesi per request | Accepted |
+| ADR-025 | Identitas visual: logo BIMS "Barber and Shop"; repo publik | Accepted |
+| ADR-026 | Kedalaman dan tekstur tanpa gradasi | Accepted |
+| ADR-027 | Tipografi: Bebas Neue + Poppins | Accepted |
+| ADR-028 | Ilustrasi garis sebagai lapisan latar di belakang teks | Accepted |
+| ADR-029 | Tautan rekap WhatsApp membawa kode dan nomor; rekap "dibuat" dibatasi 10 menit | Accepted |
 
 ---
 
@@ -492,6 +499,31 @@ Catatan keputusan arsitektur & produk. Satu keputusan, satu entri. Jangan dihapu
 **Konsekuensi.** Poppins ±8 % lebih lebar sehingga layout padat (baris antrean kasir, pil navbar di 360 px) perlu disesuaikan — dicatat di [rencana 17](./17-rencana-ui-ux-9-des-2026.md) (A3, A4, B3). Judul otomatis huruf besar.
 
 **Alternatif ditolak.** Mempertahankan font lama — tidak sesuai permintaan klien. Tinos (serif di thecutrumah.com) — tidak dipakai di BIMS.
+
+
+## ADR-028 — Ilustrasi garis sebagai lapisan latar di belakang teks
+
+**Status:** Accepted · **Tanggal:** 10 Des 2026
+
+**Konteks.** Klien ingin bagian halaman tidak rata: ikon relevan, dan latar garis/vektor, tetapi tidak berlebihan. Percobaan pertama menaruh ilustrasi di dalam alur (di samping judul) dan mendorong teks ke pinggir; klien menolaknya.
+
+**Keputusan.** Ilustrasi garis orisinal (`src/components/line-art.tsx`: kursi, cermin, gunting, sisir; stroke `currentColor`, `vector-effect: non-scaling-stroke`, `aria-hidden`) dipasang sebagai lapisan `.section-art` (`position:absolute; z-index:-1`, induk `isolation: isolate`) di belakang teks dengan opasitas 9–14 %. Teks tetap di posisi aslinya. Dipakai di hero, "Tiga langkah", "Rambut yang tepat…", `/booking`, `/booking/manage`. Aturan ADR-026 tetap: tanpa garis diagonal/arsiran. Watermark teks "BIMS" di hero dipertahankan; sisir hero dihapus karena menimpanya.
+
+**Konsekuensi.** Tanpa gambar bitmap (hanya SVG inline kecil). Bagian pemakai `overflow: hidden` (hero, langkah, manifesto) atau `overflow-x: clip` (halaman booking) agar tidak melebar di ponsel. Gambar garis referensi dari klien tidak dipakai karena lisensinya tidak jelas.
+
+**Alternatif ditolak.** Foto latar (tidak ada aset, berat); ilustrasi di dalam alur (mendorong teks).
+
+## ADR-029 — Tautan rekap WhatsApp membawa kode dan nomor; rekap "dibuat" dibatasi
+
+**Status:** Accepted · **Tanggal:** 10 Des 2026
+
+**Konteks.** Klien ingin pesan WhatsApp langsung membuka booking tanpa mengetik ulang. Di sisi lain, rekap "booking tercatat" dikirim otomatis ke nomor yang diisi di web, sehingga nomor sembarang bisa dibanjiri pesan.
+
+**Keputusan.** (1) Pesan "booking tercatat" dan "jadwal diganti" memuat `/booking/manage?code=<kode>&phone=<nomor>`; halaman kelola mengisi formulir dan mencari otomatis. Kode dan nomor memang dua syarat membuka booking, dan tautan hanya dikirim ke nomor pemiliknya. (2) Rekap "dibuat" dilewati bila pelanggan yang sama sudah membuat lebih dari satu booking dalam 10 menit terakhir (`RECAP_COOLDOWN_MS`, `countRecentBookings`); dicatat sebagai `booking.recap_skipped_cooldown`. Rekap batal dan ganti jadwal tidak dibatasi. Pengiriman best-effort lewat `after()`; kegagalan tidak menggagalkan booking.
+
+**Konsekuensi.** Nomor ikut berada di URL (riwayat browser, log server); memindahkannya ke fragmen `#` mengurangi itu, belum diputuskan. Saat menguji beruntun dengan nomor yang sama, pesan ke-2 dan seterusnya dalam 10 menit tidak terkirim; ini perilaku yang dimaksud, bukan galat. Kode tetap tampil di layar "Booking masuk".
+
+**Alternatif ditolak.** Mengirim semua rekap tanpa batas (risiko spam ke nomor orang lain); menaruh nomor di fragmen (ditunda).
 
 ---
 
